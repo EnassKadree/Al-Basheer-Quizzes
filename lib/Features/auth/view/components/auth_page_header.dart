@@ -36,7 +36,7 @@ class AuthPageHeader extends StatelessWidget {
               SizedBox(height: MediaQuery.of(context).size.height/4,),
               Container
               (
-                padding: const EdgeInsets.symmetric(vertical: 72, horizontal: 16),
+                padding: const EdgeInsets.symmetric(vertical: 38, horizontal: 16),
                 decoration: BoxDecoration
                 (
                   borderRadius: const BorderRadius.only

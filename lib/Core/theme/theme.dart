@@ -1,3 +1,4 @@
+import 'package:albasheer/Core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -12,8 +13,8 @@ class AppTheme {
   static ThemeData get lightTheme 
   {
     // colors
-    primaryColor = const Color(0xff6146A1);
-    secondaryColor = const Color(0xff8B704E).withOpacity(0.10);
+    primaryColor = AppColors.lightNavyColor;
+    secondaryColor = AppColors.yellowColor;
     scaffoldBackgroundColor = const Color(0xffffffff);
     surfaceContainer = Colors.white;
     primaryContainer = const Color(0xffD5D5D5);
@@ -40,18 +41,18 @@ class AppTheme {
         surfaceTintColor: Colors.white,
         centerTitle: true,
         iconTheme: const IconThemeData(color: Colors.black),
-        titleTextStyle: const TextStyle(
-          color: Colors.black,
-          fontSize: 20,
-          fontFamily: "Cairo",
-        ),
+        // titleTextStyle: const TextStyle(
+        //   color: Colors.black,
+        //   fontSize: 20,
+        //   fontFamily: "Cairo",
+        // ),
       ),
       // textTheme
-      textTheme: const TextTheme(
-        bodyLarge: TextStyle(color: Colors.black),
-        bodyMedium: TextStyle(color: Colors.black87),
-        titleLarge: TextStyle(color: Colors.black, fontSize: 20),
-      ),
+      // textTheme: const TextTheme(
+      //   bodyLarge: TextStyle(color: Colors.black),
+      //   bodyMedium: TextStyle(color: Colors.black87),
+      //   titleLarge: TextStyle(color: Colors.black, fontSize: 20),
+      // ),
 
       //input decoration
       inputDecorationTheme: InputDecorationTheme(
