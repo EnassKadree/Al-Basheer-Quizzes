@@ -7,9 +7,9 @@ extension InputValidator on  Functions
     if (value == null || value.isEmpty) {
       return 'الحقل مطلوب';
     } else if (value.length < 8) {
-      return 'قصير جداً';
+      return 'الاسم قصير جداً';
     } else if (value.length > 50) {
-      return 'طويل جداً';
+      return 'الاسم طويل جداً';
     } else {
       return null;
     }
@@ -20,9 +20,9 @@ extension InputValidator on  Functions
     if (value == null || value.isEmpty) {
       return 'الحقل مطلوب';
     } else if (value.length < 8) {
-      return 'قصير جداً';
+      return 'كلمة السر قصيرة جداً';
     } else if (value.length > 20) {
-      return 'طويل جداً';
+      return 'كلمة السر طويلة جداً';
     } else {
       return null;
     }

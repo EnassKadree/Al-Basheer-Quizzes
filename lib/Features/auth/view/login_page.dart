@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'components/auth_page_header.dart';
+
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -10,8 +12,19 @@ class LoginPage extends StatelessWidget {
     (
       body: ListView
       (
-        children: 
-        const [
+        children:  
+        [
+          AuthPageHeader
+          (
+            widget: Column
+            (
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: 
+              [
+                TextFormField()
+              ],
+            ),
+          ),
         ],
       ),
     );
