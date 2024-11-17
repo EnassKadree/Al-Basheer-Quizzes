@@ -1,4 +1,5 @@
 import 'package:albasheer/Core/Extensions/space_extension.dart';
+import 'package:albasheer/Features/auth/view/components/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 
 import '../../../Core/theme/styles.dart';
@@ -7,7 +8,10 @@ class LoginForm extends StatelessWidget {
   const LoginForm({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) 
+  {
+    final usernameCon = TextEditingController(); 
+    final passwordCon = TextEditingController(); 
     return Scaffold(
       bottomNavigationBar: 
       SizedBox
@@ -24,14 +28,9 @@ class LoginForm extends StatelessWidget {
         children: [
           const Text('أهلاً مجدداً!', style: Styles.titleText),
           16.spaceH,
-          TextFormField(
-            decoration: const InputDecoration(labelText: 'اسم المستخدم'),
-          ),
+          CustomTextFromField(label: 'اسم المستخدم', controller: usernameCon, type: TextInputType.name),
           12.spaceH,
-          TextFormField(
-            decoration: const InputDecoration(labelText: 'كلمة السر'),
-            obscureText: true,
-          ),
+          CustomTextFromField(label: 'كلمة السر', controller: passwordCon, type: TextInputType.visiblePassword)
         ],
       ),
     );
