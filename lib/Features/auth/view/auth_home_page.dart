@@ -38,13 +38,13 @@ class AuthHomePage extends StatelessWidget {
                     tabs: 
                     const [
                       Text('تسجيل حساب', style: Styles.tabText,),
-                      Text('تسجيل دخول', style: Styles.tabText,),
+                      Text('تسجيل الدخول', style: Styles.tabText,),
                     ]
                   ),
                   16.spaceH,
                   SizedBox
                   (
-                    height: MediaQuery.of(context).size.height/2,
+                    height: MediaQuery.of(context).size.height/1.7,
                     child: const TabBarView
                     (
                       children: 

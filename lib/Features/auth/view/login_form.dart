@@ -1,3 +1,4 @@
+import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:flutter/material.dart';
 
 import '../../../Core/theme/styles.dart';
@@ -7,25 +8,32 @@ class LoginForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text('Welcome Back!', style: Styles.titleText),
-        const SizedBox(height: 16),
-        TextFormField(
-          decoration: const InputDecoration(labelText: 'Email'),
-        ),
-        const SizedBox(height: 16),
-        TextFormField(
-          decoration: const InputDecoration(labelText: 'Password'),
-          obscureText: true,
-        ),
-        const SizedBox(height: 32),
-        ElevatedButton(
-          onPressed: () {},
-          child: const Text('Login'),
-        ),
-      ],
+    return Scaffold(
+      bottomNavigationBar: 
+      SizedBox
+      (
+        width: double.infinity,
+        child: ElevatedButton
+        (
+          onPressed: (){}, 
+          child: const Text('تسجيل الدخول')
+        )
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('أهلاً مجدداً!', style: Styles.titleText),
+          16.spaceH,
+          TextFormField(
+            decoration: const InputDecoration(labelText: 'اسم المستخدم'),
+          ),
+          12.spaceH,
+          TextFormField(
+            decoration: const InputDecoration(labelText: 'كلمة السر'),
+            obscureText: true,
+          ),
+        ],
+      ),
     );
   }
 }

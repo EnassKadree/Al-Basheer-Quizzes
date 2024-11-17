@@ -4,7 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'Core/di/di.dart';
 import 'Core/theme/theme.dart';
-import 'Features/auth/view/login_page.dart';
+import 'Features/auth/view/auth_home_page.dart';
 
 void main() {
   runApp(const AlBasheer());

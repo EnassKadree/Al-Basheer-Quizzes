@@ -56,35 +56,41 @@ class AppTheme {
 
       //input decoration
       inputDecorationTheme: InputDecorationTheme(
+        labelStyle: TextStyle(color: primaryColor),
         hintStyle: TextStyle(color: secondaryContainer, fontSize: 15),
-        floatingLabelStyle: TextStyle(color: primaryContainer, fontSize: 15),
+        floatingLabelStyle: TextStyle(color: secondaryColor, fontSize: 15),
         suffixIconColor: secondaryContainer,
         disabledBorder: OutlineInputBorder(
           borderSide: BorderSide(color: primaryContainer, width: 1),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
         ),
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: primaryContainer, width: 1),
-          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: primaryColor, width: 1),
+          borderRadius: BorderRadius.circular(8),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: primaryContainer, width: 1),
-          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: secondaryColor, width: 1),
+          borderRadius: BorderRadius.circular(8),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: primaryContainer, width: 1),
-          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: Colors.red[800]!, width: 1),
+          borderRadius: BorderRadius.circular(8),
         ),
       ),
 
       //elevation ElevatedButton
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          minimumSize: const Size(100, 40),
-          backgroundColor: Colors.white.withOpacity(0.4),
+          textStyle: const TextStyle
+          (
+            fontSize: 18, fontWeight: FontWeight.bold,
+            fontFamily: 'Cairo'
+          ),
+          minimumSize: const Size(100, 50),
+          backgroundColor: primaryColor,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(8),
           ),
         ),
       ),
