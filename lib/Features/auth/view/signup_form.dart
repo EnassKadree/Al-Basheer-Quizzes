@@ -1,4 +1,5 @@
 import 'package:albasheer/Core/Extensions/space_extension.dart';
+import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:flutter/material.dart';
 
 import '../../../Core/theme/styles.dart';
@@ -40,7 +41,7 @@ class SignUpForm extends StatelessWidget
           12.spaceH,
           CustomTextFromField(label: 'كلمة السر', controller: passwordCon, type: TextInputType.visiblePassword,),
         ],
-      ),
+      ).staggerListVertical(0),
     );
   }
 }

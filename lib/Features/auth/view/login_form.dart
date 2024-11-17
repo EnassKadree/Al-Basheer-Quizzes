@@ -1,4 +1,5 @@
 import 'package:albasheer/Core/Extensions/space_extension.dart';
+import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Features/auth/view/components/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 
@@ -32,7 +33,7 @@ class LoginForm extends StatelessWidget {
           12.spaceH,
           CustomTextFromField(label: 'كلمة السر', controller: passwordCon, type: TextInputType.visiblePassword)
         ],
-      ),
+      ).staggerListVertical(0),
     );
   }
 }
