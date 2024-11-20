@@ -95,6 +95,7 @@ class AppTheme {
           ),
         ),
       ),
+
       tabBarTheme: TabBarTheme
       (
         indicatorSize: TabBarIndicatorSize.tab,
@@ -102,6 +103,12 @@ class AppTheme {
         labelColor: secondaryColor,
         indicatorColor: secondaryColor,
         dividerColor: Colors.grey[200],
+      ),
+
+      bottomNavigationBarTheme: BottomNavigationBarThemeData
+      (
+        selectedItemColor: secondaryColor,
+        selectedIconTheme: const IconThemeData(size: 28)
       )
     );
   }

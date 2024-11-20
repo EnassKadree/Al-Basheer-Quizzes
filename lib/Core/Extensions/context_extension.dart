@@ -1,6 +1,22 @@
+import 'package:albasheer/Core/Extensions/animated_route.dart';
 import 'package:flutter/material.dart';
 
 extension DarkMode on BuildContext {
+
+  Future<T?> push<T>(Widget page) {
+    return Navigator.of(this).push<T>(SlideRight(page: page));
+  }
+
+  Future<T?> pushAndRemoveAll<T>(Widget page) {
+    return Navigator.of(this).pushAndRemoveUntil<T>(
+      SlideRight(page: page),
+      (route) => false,
+    );
+  }
+
+  Future<T?> pushReplacement<T, TO>(Widget page) {
+    return Navigator.of(this).pushReplacement<T, TO>(SlideRight(page: page));
+  }
   /// is dark mode currently enabled?
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 

@@ -1,5 +1,7 @@
+import 'package:albasheer/Core/Extensions/context_extension.dart';
 import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
+import 'package:albasheer/Features/home/view/home_layout.dart';
 import 'package:flutter/material.dart';
 
 import '../../../Core/constants/styles_constants.dart';
@@ -24,7 +26,7 @@ class SignUpForm extends StatelessWidget
         width: double.infinity,
         child: ElevatedButton
         (
-          onPressed: (){}, 
+          onPressed: (){context.pushAndRemoveAll(const HomeLayoutWrapper());}, 
           child: const Text('تسجيل الدخول')
         )
       ),
