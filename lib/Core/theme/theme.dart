@@ -41,7 +41,7 @@ class AppTheme {
         backgroundColor: scaffoldBackgroundColor,
         surfaceTintColor: Colors.white,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: IconThemeData(color: secondaryColor, size: 28),
         // titleTextStyle: const TextStyle(
         //   color: Colors.black,
         //   fontSize: 20,
@@ -109,7 +109,7 @@ class AppTheme {
       (
         selectedItemColor: secondaryColor,
         selectedIconTheme: const IconThemeData(size: 28)
-      )
+      ),
     );
   }
 }

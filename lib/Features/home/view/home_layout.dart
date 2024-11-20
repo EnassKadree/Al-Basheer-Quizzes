@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../controller/navigationbar/bottom_nav_cubit.dart';
 import 'components/custom_bottom_navigation_bar.dart';
+import 'components/custom_home_app_bar.dart';
 
 class HomeLayout extends StatelessWidget {
   const HomeLayout({super.key});
@@ -14,15 +15,17 @@ class HomeLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) 
   {
-    return Scaffold(
-    bottomNavigationBar: const CustomBottomNavigationBar(),
-    body: BlocBuilder<BottomNavCubit, int>
+    return Scaffold
     (
-      builder: (context, state) 
-      {
-        return _pages[state];
-      },
-    ),
+      appBar: const CustomHomeAppBar(),
+      bottomNavigationBar: const CustomBottomNavigationBar(),
+      body: BlocBuilder<BottomNavCubit, int>
+      (
+        builder: (context, state) 
+        {
+          return _pages[state];
+        },
+      ),
     );
   }
 }
