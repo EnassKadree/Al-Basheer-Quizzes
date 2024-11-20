@@ -25,9 +25,9 @@ class AuthPageHeader extends StatelessWidget {
             gradient: LinearGradient
             (
               colors: AppColors.gradientColors,
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            )
+              begin: Alignment.center,
+              end: Alignment.topCenter,
+            ),
           ),
           child: Column
           (

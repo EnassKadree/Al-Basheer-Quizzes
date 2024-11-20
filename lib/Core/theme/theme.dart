@@ -13,7 +13,7 @@ class AppTheme {
   static ThemeData get lightTheme 
   {
     // colors
-    primaryColor = AppColors.lightNavyColor;
+    primaryColor = AppColors.midNavyColor;
     secondaryColor = AppColors.yellowColor;
     scaffoldBackgroundColor = const Color(0xffffffff);
     surfaceContainer = Colors.white;
@@ -21,7 +21,8 @@ class AppTheme {
     secondaryContainer = const Color(0xff888888);
 
     // theme light
-    return ThemeData(
+    return ThemeData
+    (
       fontFamily: "Cairo",
       scaffoldBackgroundColor: scaffoldBackgroundColor,
       iconTheme: const IconThemeData(color: Colors.black),
@@ -94,6 +95,14 @@ class AppTheme {
           ),
         ),
       ),
+      tabBarTheme: TabBarTheme
+      (
+        indicatorSize: TabBarIndicatorSize.tab,
+        unselectedLabelColor: primaryColor,
+        labelColor: secondaryColor,
+        indicatorColor: secondaryColor,
+        dividerColor: Colors.grey[200],
+      )
     );
   }
 }

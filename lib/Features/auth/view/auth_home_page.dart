@@ -1,4 +1,3 @@
-import 'package:albasheer/Core/Extensions/context_extension.dart';
 import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:albasheer/Features/auth/view/login_form.dart';
 import 'package:albasheer/Features/auth/view/signup_form.dart';
@@ -15,6 +14,7 @@ class AuthHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultTabController
     (
+      animationDuration: const Duration(milliseconds: 600),
       length: 2,
       child: Scaffold
       (
@@ -28,15 +28,10 @@ class AuthHomePage extends StatelessWidget {
               (
                 children: 
                 [
-                  TabBar
+                  const TabBar
                   (
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    unselectedLabelColor: context.colorScheme.primary,
-                    labelColor: context.colorScheme.secondary,
-                    indicatorColor: context.colorScheme.secondary,
-                    dividerColor: Colors.grey[200],
                     tabs: 
-                    const [
+                    [
                       Text('تسجيل حساب', style: Styles.tabText,),
                       Text('تسجيل الدخول', style: Styles.tabText,),
                     ]

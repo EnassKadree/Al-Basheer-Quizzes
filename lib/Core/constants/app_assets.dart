@@ -7,4 +7,5 @@ class AppAssets
 
   // BACKGROUND
   static const String background = 'assets/images/background/background.jpg';
+  static const String gradient = 'assets/images/background/gradient.jpg';
 }
