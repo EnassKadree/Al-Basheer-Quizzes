@@ -51,7 +51,7 @@ class AuthPageHeader extends StatelessWidget {
         Center
         (child: Container
         (
-          decoration: BoxDecoration(boxShadow: ShadowsConstants.xl),
+          decoration: BoxDecoration(boxShadow: ShadowsConsts.xl),
           child: Image.asset
           (AppAssets.logo1String, height: MediaQuery.of(context).size.height/4,color: AppColors.lightYellowColor,),
         )),

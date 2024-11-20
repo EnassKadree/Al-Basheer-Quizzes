@@ -3,7 +3,7 @@ import 'package:albasheer/Features/auth/view/login_form.dart';
 import 'package:albasheer/Features/auth/view/signup_form.dart';
 import 'package:flutter/material.dart';
 
-import '../../../Core/theme/styles.dart';
+import '../../../Core/constants/styles_constants.dart';
 import 'components/auth_page_header.dart';
 
 
@@ -32,8 +32,8 @@ class AuthHomePage extends StatelessWidget {
                   (
                     tabs: 
                     [
-                      Text('تسجيل حساب', style: Styles.tabText,),
-                      Text('تسجيل الدخول', style: Styles.tabText,),
+                      Text('تسجيل حساب', style: StylesConsts.tabText,),
+                      Text('تسجيل الدخول', style: StylesConsts.tabText,),
                     ]
                   ),
                   16.spaceH,

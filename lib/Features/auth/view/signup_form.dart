@@ -2,7 +2,7 @@ import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:flutter/material.dart';
 
-import '../../../Core/theme/styles.dart';
+import '../../../Core/constants/styles_constants.dart';
 import 'components/custom_text_form_field.dart';
 
 class SignUpForm extends StatelessWidget 
@@ -31,7 +31,7 @@ class SignUpForm extends StatelessWidget
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('إنشاء حساب', style: Styles.titleText),
+          const Text('إنشاء حساب', style: StylesConsts.titleText),
           16.spaceH,
           CustomTextFromField(label: 'الاسم',controller: nameCon, type: TextInputType.name,),
           12.spaceH,

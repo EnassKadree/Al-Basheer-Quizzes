@@ -3,7 +3,7 @@ import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Features/auth/view/components/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 
-import '../../../Core/theme/styles.dart';
+import '../../../Core/constants/styles_constants.dart';
 
 class LoginForm extends StatelessWidget {
   const LoginForm({super.key});
@@ -27,7 +27,7 @@ class LoginForm extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('أهلاً مجدداً!', style: Styles.titleText),
+          const Text('أهلاً مجدداً!', style: StylesConsts.titleText),
           16.spaceH,
           CustomTextFromField(label: 'اسم المستخدم', controller: usernameCon, type: TextInputType.name),
           12.spaceH,

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
+import 'app_colors.dart';
 
-abstract class Styles 
+abstract class StylesConsts 
 {
   static const TextStyle titleText = TextStyle
   (

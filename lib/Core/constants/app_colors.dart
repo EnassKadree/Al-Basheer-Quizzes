@@ -15,7 +15,6 @@ class AppColors
   [
     Color(0xFF000428),  //1
     Color(0xFF000428),  //1
-    Color(0xFF000428),  //1
     Color(0xFF001e4e),  // PART
     Color(0xFF00285c),  //2
     Color(0xFF003b76),  // PART
