@@ -36,13 +36,10 @@ class RegisterCubit extends Cubit<RegisterState>
         };
 
       Map<String,dynamic> response = await Api().postWithoutTokenWithBody(url: endPoint, body: body);
-      print('-----------------------------------------------------');
-      print(response);
 
       emit(RegisterSuccess(response));
     } catch (e) 
     {
-      print(e.toString());
       emit(RegisterFailure(e.toString().substring(10)));
     }
   }
