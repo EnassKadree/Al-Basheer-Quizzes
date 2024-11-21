@@ -24,15 +24,16 @@ class SignUpForm extends StatelessWidget {
     return BlocConsumer<RegisterCubit, RegisterState>(
         listener: (context, state) 
         {
-      if (state is RegisterSuccess) 
-      {
-        Functions().showAlertDialog(context, true,
-            'تم إنشاء الحساب بنجاح يرجى الاشتراك ودفع الرسوم لدى الإدارة لتفعيل حسابك');
-      }
-      if (state is RegisterFailure) 
-      {
-        Functions().showAlertDialog(context, false, state.message);
-      }
+          if (state is RegisterSuccess) 
+          {
+            Functions().showAlertDialog(context, true,
+                'تم إنشاء الحساب بنجاح يرجى الاشتراك ودفع الرسوم لدى الإدارة لتفعيل حسابك');
+            clearForm(cubit);
+          }
+          if (state is RegisterFailure) 
+          {
+            Functions().showAlertDialog(context, false, state.message);
+          }
     }, builder: (context, state) {
       return CustomProgressIndicator(
         inAsyncCall: state is RegisterLoading,
@@ -41,7 +42,7 @@ class SignUpForm extends StatelessWidget {
           builder: (context, selectedClass) 
           {
             return Scaffold(
-            bottomNavigationBar: CustomButton(title: 'إنشاء حساب', onPressed: (){register(context, selectedClass, cubit);}),
+            bottomNavigationBar: CustomButton(title: 'إنشاء حساب', onPressed: (){register(selectedClass, cubit);}),
           body: Form
           (
             key: cubit.formKey,
@@ -88,11 +89,11 @@ class SignUpForm extends StatelessWidget {
     });
   }
 
-  register(BuildContext context, Class? selectedClass, RegisterCubit cubit)
+  register(Class? selectedClass, RegisterCubit cubit) async
   {
     if(cubit.formKey.currentState!.validate() && selectedClass != null)
     {
-      cubit.register
+      await cubit.register
       (
         name: cubit.nameCon.text,
         username: cubit.usernameCon.text,
@@ -101,6 +102,10 @@ class SignUpForm extends StatelessWidget {
         classId: selectedClass.id!
       );
     }
+  }
+
+  clearForm(RegisterCubit cubit)
+  {
     cubit.nameCon.clear();
     cubit.usernameCon.clear();
     cubit.phoneCon.clear();
