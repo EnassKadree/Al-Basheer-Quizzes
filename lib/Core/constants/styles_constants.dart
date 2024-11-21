@@ -11,6 +11,21 @@ abstract class StylesConsts
     fontWeight: FontWeight.bold,
   );
 
+  static const TextStyle lightMidTitleText = TextStyle
+  (
+    color: AppColors.lightYellowColor,
+    //color: AppColors.lightNavyColor, 
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+  );
+
+  static const TextStyle lightDisplayTextSm = TextStyle
+  (
+    color: AppColors.yellowColor,
+    //color: AppColors.darkNavyColor, 
+    fontSize: 14,
+  );
+
   static const TextStyle tabText = TextStyle
   (
     

@@ -7,4 +7,15 @@ class AppAssets
 
   // BACKGROUND
   static const String background = 'assets/images/background/background.jpg';
+
+  // SUBJECTS
+  static const String subjectsBase = 'assets/images/subjects/';
+  static const String subject1 = 'assets/images/subjects/1.jpeg';
+  static const String subject2 = 'assets/images/subjects/2.jpeg';
+  static const String subject3 = 'assets/images/subjects/3.jpeg';
+  static const String subject4 = 'assets/images/subjects/4.jpeg';
+  static const String subject5 = 'assets/images/subjects/5.jpeg';
+  static const String subject6 = 'assets/images/subjects/6.jpeg';
+  static const String subject7 = 'assets/images/subjects/7.jpeg';
+  
 }
