@@ -34,7 +34,7 @@ class AlBasheer extends StatelessWidget
         home: Builder(builder: (context) 
         {
           setupLocator(context);
-          return const AuthHomePage();
+          return const AuthHomePageWrapper();
         }),
       ),
     );

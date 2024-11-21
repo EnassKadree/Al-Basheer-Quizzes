@@ -1,0 +1,35 @@
+import 'package:albasheer/Core/network/end_point.dart';
+import 'package:bloc/bloc.dart';
+import 'package:meta/meta.dart';
+
+import '../../../../Core/network/api.dart';
+import '../../../app/model/class.dart';
+
+part 'classes_state.dart';
+
+class ClassesCubit extends Cubit<ClassesState> 
+{
+  ClassesCubit() : super(ClassesInitial());
+  final String endPoint = '${EndPoint.baseUrl}${EndPoint.classes}';
+
+  Future<void> getClasses() async
+  {
+    try
+    {
+      emit(ClassesLoading());
+
+      Map<String,dynamic> response = await Api().getWithoutToken(url: endPoint);
+      if (response['data'] is List) 
+      {
+        List<Class> classes = (response['data'] as List)
+            .map((data) => Class.fromJson(data))
+            .toList();
+        emit(ClassesSuccess(classes));
+      }
+    }
+    catch(e)
+    {
+      emit(ClassesFailure(e.toString().substring(10)));
+    }
+  }
+}

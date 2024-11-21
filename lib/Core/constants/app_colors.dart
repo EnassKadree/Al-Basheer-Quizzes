@@ -11,6 +11,8 @@ class AppColors
   static const Color yellowColor = Color(0XFFbe9442);
   static const Color lightYellowColor =  Color.fromARGB(255, 224, 178, 86);
 
+  static Color errorColor =  Colors.red[800]!;
+
   static const List<Color> gradientColors = 
   [
     Color(0xFF000428),  //1

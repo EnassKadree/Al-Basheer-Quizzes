@@ -17,6 +17,10 @@ extension DarkMode on BuildContext {
   Future<T?> pushReplacement<T, TO>(Widget page) {
     return Navigator.of(this).pushReplacement<T, TO>(SlideRight(page: page));
   }
+
+  void pop<T>([T? result]) {
+    Navigator.of(this).pop<T>(result);
+  }
   /// is dark mode currently enabled?
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 

@@ -15,6 +15,21 @@ extension InputValidator on  Functions
     }
   }
 
+String? usernameValidator(String? value, BuildContext context) 
+{
+  final RegExp usernameRegex = RegExp(r'^[a-z0-9]+([_.-][a-z0-9]+)*$');
+
+  if (value == null || value.trim().isEmpty) {
+    return 'الحقل مطلوب';
+  } else if (value.length < 5 || value.length > 50) {
+    return 'يجب أن يكون اسم المستخدم بين 5 و 50 حرفًا';
+  } else if (!usernameRegex.hasMatch(value.trim())) {
+    return 'صيغة اسم المستخدم غير صحيحة';
+  } else {
+    return null;
+  }
+}
+
   String? passwordValidator(String? value, BuildContext context) 
   {
     if (value == null || value.isEmpty) {
@@ -27,20 +42,6 @@ extension InputValidator on  Functions
       return null;
     }
   }
-
-  // String? phoneValidator(String? value, BuildContext context) 
-  // {
-    // final RegExp phoneRegex = RegExp(
-    //   r"^(\+966\s?5\d{1}\s?\d{3}\s?\d{4}|00966\s?5\d{1}\s?\d{3}\s?\d{4}|05\d{1}\s?\d{3}\s?\d{4})$"
-    // );
-    // if (value == null || value.isEmpty) {
-    //   return JsonConstants.required.t(context);
-    // } else if (!phoneRegex.hasMatch(value)) {
-    //   return JsonConstants.invalidPhone.t(context);
-    // } else {
-      // return null;
-  //   }
-  // }
 
   String? phoneValidator(String? value, BuildContext context) 
   {
@@ -58,7 +59,4 @@ extension InputValidator on  Functions
       return null;
     }
   }
-
-
-
 }

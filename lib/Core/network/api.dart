@@ -29,8 +29,15 @@ class Api
   }
   Future<dynamic> postWithoutTokenWithBody({required String url, required body}) async 
   {
+    Map<String, String> headers = 
+    {
+      'Accept': 'application/json',
+    };
     http.Response response =
-        await http.post(Uri.parse(url), body: body);
+        await http.post(Uri.parse(url), body: body, headers: headers);
+    print('******************************************************');
+    print(response.statusCode);
+    print(response.body.toString());
     Map<String, dynamic> data = jsonDecode(response.body);
 
     if (response.statusCode == 200 || response.statusCode == 202)

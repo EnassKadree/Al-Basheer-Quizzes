@@ -1,4 +1,5 @@
 import 'package:albasheer/Core/constants/app_colors.dart';
+import 'package:albasheer/Core/constants/styles_constants.dart';
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -77,6 +78,10 @@ class AppTheme {
           borderSide: BorderSide(color: Colors.red[800]!, width: 1),
           borderRadius: BorderRadius.circular(8),
         ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red[800]!, width: 1),
+          borderRadius: BorderRadius.circular(8),
+        ) ,
       ),
 
       //elevation ElevatedButton
@@ -94,6 +99,26 @@ class AppTheme {
             borderRadius: BorderRadius.circular(8),
           ),
         ),
+      ),
+
+      dialogTheme: const DialogTheme
+      (
+        titleTextStyle: StylesConsts.dialogTitle,
+        contentTextStyle: StylesConsts.dialogContent,
+      ),
+
+      textButtonTheme: TextButtonThemeData
+      (
+        style: TextButton.styleFrom
+        (
+          backgroundColor: primaryColor.withOpacity(.2),
+          foregroundColor: primaryColor,
+          shape: RoundedRectangleBorder
+          (
+            borderRadius: BorderRadius.circular(12)
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24)
+        )
       ),
 
       tabBarTheme: TabBarTheme

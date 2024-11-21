@@ -1,4 +1,4 @@
-class EndPoint 
+abstract class EndPoint 
 {
   // BASE URL
   static const String baseUrl = 'https://al-basheer-quizzes.mouhannadabdalrhem.online/api/v1/';

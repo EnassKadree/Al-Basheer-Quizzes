@@ -1,0 +1,42 @@
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+
+import '../../../../Core/components/something_went_wrong.dart';
+import '../../../../Core/lists/lists.dart';
+import '../../../app/model/class.dart';
+import '../../controller/Classes/classes_cubit.dart';
+import 'classes_drop_down_field.dart';
+
+class ClassesDropDownBuilder extends StatelessWidget {
+  const ClassesDropDownBuilder({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ClassesCubit, ClassesState>(
+      builder: (context, state) 
+      {
+        if(state is ClassesFailure)
+        {
+          return SomeThingWentWrongWidget(onPressed: () => context.read<ClassesCubit>().getClasses);
+        }
+        List<Class> classes = state is ClassesSuccess? state.classes : Lists().dummyClasses();
+        return Skeletonizer
+        (
+          enabled: state is! ClassesSuccess,
+          child: SizedBox
+          (
+            width: double.infinity,
+            child: ClassesDropDownField
+            (
+              items: classes, text: 'الصف'
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

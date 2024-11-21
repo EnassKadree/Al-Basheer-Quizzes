@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../../../Core/constants/app_colors.dart';
 import '../../../../Core/functions/functions.dart';
 
 class CustomTextFromField extends StatelessWidget {
@@ -15,6 +16,8 @@ class CustomTextFromField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField
     (
+      controller: controller,
+      style: const TextStyle(color: AppColors.midNavyColor),
       obscureText: type == TextInputType.visiblePassword,
       keyboardType: type,
       decoration: InputDecoration(labelText: label),
@@ -24,6 +27,8 @@ class CustomTextFromField extends StatelessWidget {
         {return Functions().phoneValidator(value, context);}
         if(type == TextInputType.visiblePassword)
         {return Functions().passwordValidator(value, context);}
+        if(type == TextInputType.text)
+        {return Functions().usernameValidator(value, context);}
         return Functions().nameValidator(value, context);
       },
     );
