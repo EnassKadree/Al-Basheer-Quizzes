@@ -17,7 +17,7 @@ class HomeLayout extends StatelessWidget {
   {
     return Scaffold
     (
-      appBar: const CustomHomeAppBar(),
+      //appBar: const CustomHomeAppBar(),
       bottomNavigationBar: const CustomBottomNavigationBar(),
       body: BlocBuilder<BottomNavCubit, int>
       (
