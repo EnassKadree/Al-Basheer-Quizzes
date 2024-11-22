@@ -1,10 +1,15 @@
 import 'package:albasheer/Features/app/model/class.dart';
+import 'package:albasheer/Features/app/model/unit.dart';
 
 import '../../Features/app/model/exam.dart';
+import '../../Features/app/model/quiz.dart';
 import '../../Features/app/model/subject.dart';
 
 part 'dummy_classes_list.dart';
-part 'dummy_subjects.dart';
+part 'dummy_important_subjects.dart';
 part 'dummy_exams.dart';
+part 'dummy_subjects.dart';
+part 'dummy_units.dart';
+part 'dummy_quizzes.dart';
 
 class Lists {}

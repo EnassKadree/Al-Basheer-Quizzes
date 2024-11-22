@@ -4,6 +4,7 @@ import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Core/constants/app_assets.dart';
 import 'package:albasheer/Core/constants/app_colors.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
+import 'package:albasheer/Core/functions/functions.dart';
 import 'package:flutter/material.dart';
 
 import 'custom_image_with_border.dart';
@@ -82,7 +83,10 @@ class StartExamContainer extends StatelessWidget
               backgroundColor: AppColors.lightYellowColor.withOpacity(.2),
               foregroundColor: AppColors.lightYellowColor,
             ),
-            onPressed: (){}, 
+            onPressed: ()
+            {
+              Functions().showChooseQuizDialog(context: context);
+            }, 
             child: const Text('ابدأ اختباراً جديداً')
           ).staggerListVertical(3)
         ],

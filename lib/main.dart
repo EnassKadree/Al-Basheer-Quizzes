@@ -1,5 +1,6 @@
 import 'package:albasheer/Features/app/data%20source/user_data_source.dart';
 import 'package:albasheer/Features/home/view/home_layout.dart';
+import 'package:albasheer/Features/popup/controller/chooseQuiz/choose_quiz_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,10 +19,9 @@ late SharedPreferences prefs;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: AppColors.darkNavyColor, 
-    statusBarIconBrightness: Brightness.light,
-    statusBarBrightness: Brightness.dark
-  ));
+      statusBarColor: AppColors.darkNavyColor,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark));
   prefs = await SharedPreferences.getInstance();
 
   final User? user = UserDataSource().getUser();
@@ -42,27 +42,30 @@ class AlBasheer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: const [
-          Locale('ar', ''),
-        ],
-        locale: const Locale('ar', ''),
-        home: Builder(builder: (context) {
-          setupLocator(context);
-          final user = context.read<UserCubit>().state;
-          if (user != null) {
-            return const HomeLayoutWrapper();
-          } else {
-            return const AuthHomePageWrapper();
-          }
-        }),
+      child: BlocProvider(
+        create: (context) => ChooseQuizCubit(),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.lightTheme,
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const [
+            Locale('ar', ''),
+          ],
+          locale: const Locale('ar', ''),
+          home: Builder(builder: (context) {
+            setupLocator(context);
+            final user = context.read<UserCubit>().state;
+            if (user != null) {
+              return const HomeLayoutWrapper();
+            } else {
+              return const AuthHomePageWrapper();
+            }
+          }),
+        ),
       ),
     );
   }

@@ -36,7 +36,7 @@ class ImportantSubjects extends StatelessWidget {
               {
                 if(state is! ImportantSubjectsFailure)
                 {
-                  List<Subject> subjects = state is ImportantSubjectsSuccess ? state.subjects : Lists().dummySubjects();
+                  List<Subject> subjects = state is ImportantSubjectsSuccess ? state.subjects : Lists().dummyImportantSubjects();
                   if(subjects.isEmpty) {return const Center(child: Text('لا يوجد مواد هامة'));}
                   return Skeletonizer
                   (
