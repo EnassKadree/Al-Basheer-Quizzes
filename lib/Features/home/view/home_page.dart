@@ -1,6 +1,12 @@
 import 'package:albasheer/Core/Extensions/space_extension.dart';
+import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
+import 'package:albasheer/Core/constants/styles_constants.dart';
 import 'package:flutter/material.dart';
 
+import '../../../Core/clipper/custom_clipper2.dart';
+import '../../../Core/constants/app_colors.dart';
+import '../../../Core/constants/shadows_constatns.dart';
+import 'components/important_subjects.dart';
 import 'components/start_exam_container.dart';
 
 class HomePage extends StatelessWidget {
@@ -8,13 +14,50 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView
+    return Stack
     (
-      padding: EdgeInsets.zero,
       children: 
       [
-        12.spaceH,
-        const StartExamContainer()
+        ClipPath
+        (
+          clipper: CustomCurveClipper2(),
+          child: Container
+          (
+            padding: EdgeInsets.zero,
+            height: MediaQuery.of(context).size.height/2,
+            decoration: BoxDecoration
+            (
+              boxShadow: ShadowsConsts.sm,
+              gradient: const LinearGradient
+              (
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: AppColors.gradientColors
+              )
+            ),
+          ),
+        ),
+        Column
+        (
+          children: 
+          [
+            12.spaceH,
+            const StartExamContainer(),
+            Expanded(
+              child: ListView
+              (
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                children: 
+                [
+                  const Text('المواد الهامة', style: StylesConsts.midTitleText,).mainPadding,
+                  6.spaceH,
+                  const ImportantSubjects(),
+                ],
+              ),
+            )
+          ],
+        ),
       ],
     );
   }

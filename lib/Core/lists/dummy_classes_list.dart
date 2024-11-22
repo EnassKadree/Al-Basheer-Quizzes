@@ -1,6 +1,6 @@
 part of 'lists.dart';
 
-extension MyDates on Lists
+extension Classes on Lists
 {
   List<Class> dummyClasses()
   {

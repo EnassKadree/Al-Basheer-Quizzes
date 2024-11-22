@@ -11,6 +11,13 @@ abstract class StylesConsts
     fontWeight: FontWeight.bold,
   );
 
+  static const TextStyle midTitleText = TextStyle
+  (
+    color: AppColors.yellowColor, 
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+  );
+
   static const TextStyle lightMidTitleText = TextStyle
   (
     color: AppColors.lightYellowColor,
