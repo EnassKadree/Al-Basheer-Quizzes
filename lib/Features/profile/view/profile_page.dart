@@ -6,7 +6,7 @@ import 'package:albasheer/Features/profile/view/components/profile_card.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/data source/user_data_source.dart';
-import '../../app/model/user.dart';
+import '../../app/model/student.dart';
 import 'components/profile_image.dart';
 
 class ProfilePage extends StatelessWidget {
