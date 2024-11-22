@@ -20,6 +20,7 @@ class ProfileImage extends StatelessWidget {
       (
         radius: 80,
         backgroundColor: const Color(0xFFdec9a0),
+        backgroundImage: student.image != null ? NetworkImage(student.image) : null,
         child: student.image == null ? const Opacity
         (
           opacity: .9,
