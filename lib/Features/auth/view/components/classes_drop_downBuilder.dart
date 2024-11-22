@@ -4,9 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../Core/components/something_went_wrong.dart';
+import '../../../../Core/functions/functions.dart';
 import '../../../../Core/lists/lists.dart';
 import '../../../app/model/class.dart';
-import '../../controller/Classes/classes_cubit.dart';
+import '../../controller/classes/classes_cubit.dart';
 import 'classes_drop_down_field.dart';
 
 class ClassesDropDownBuilder extends StatelessWidget {
@@ -16,7 +17,12 @@ class ClassesDropDownBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ClassesCubit, ClassesState>(
+    return BlocConsumer<ClassesCubit, ClassesState>(
+      listener: (context, state)
+      {
+        if(state is ClassesFailure)
+        {Functions().showAlertDialog(context, false, state.message);}
+      },
       builder: (context, state) 
       {
         if(state is ClassesFailure)

@@ -51,7 +51,7 @@ class StartExamContainer extends StatelessWidget
                       3,
                       (index) => Align(
                         widthFactor: 0.7,
-                        child: CustomImageWithBorder(image: '${AppAssets.subjectsBase}${index+5}.jpeg',).staggerListVertical(index),
+                        child: CustomImageWithBorder(image: '${AppAssets.subjectsBase}${index+5}.${AppAssets.imageExtension}',).staggerListVertical(index),
                       ),
                     ),
                   ),
@@ -63,7 +63,7 @@ class StartExamContainer extends StatelessWidget
                       3,
                       (index) => Align(
                         widthFactor: 0.7,
-                        child: CustomImageWithBorder(image: '${AppAssets.subjectsBase}${index+1}.jpeg',).staggerListVertical(index),
+                        child: CustomImageWithBorder(image: '${AppAssets.subjectsBase}${index+1}.${AppAssets.imageExtension}',).staggerListVertical(index),
                       ),
                     ),
                   ),

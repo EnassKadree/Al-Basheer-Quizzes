@@ -1,4 +1,5 @@
 
+import 'package:albasheer/Core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class SomeThingWentWrongWidget extends StatelessWidget {
@@ -16,10 +17,16 @@ class SomeThingWentWrongWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: 
       [
-        Text('حدث خطأ ما!', style: Theme.of(context).textTheme.bodyLarge,),
+        Text('حدث خطأ ما!', 
+        style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: AppColors.darkNavyColor),
+        ),
         TextButton
         (
           onPressed: onPressed,
+          style: TextButton.styleFrom
+          (
+            backgroundColor: Colors.transparent,
+          ),
           child: Text('إعادة المحاولة',
           style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Colors.blue),),
         ),

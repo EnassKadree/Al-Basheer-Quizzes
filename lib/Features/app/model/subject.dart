@@ -2,12 +2,14 @@
 class Subject {
   int? id;
   String? name;
-  String? image;
+  bool? isImportant;
+  dynamic image;
+  int? schoolClassId;
   dynamic deletedAt;
   String? createdAt;
   String? updatedAt;
 
-  Subject({this.id, this.name, this.image, this.deletedAt, this.createdAt, this.updatedAt});
+  Subject({this.id, this.name, this.isImportant, this.image, this.schoolClassId, this.deletedAt, this.createdAt, this.updatedAt});
 
   Subject.fromJson(Map<String, dynamic> json) {
     if(json["id"] is int) {
@@ -16,8 +18,12 @@ class Subject {
     if(json["name"] is String) {
       name = json["name"];
     }
-    if(json["image"] is String){
-      image = json["image"];
+    if(json["is_important"] is bool) {
+      isImportant = json["is_important"];
+    }
+    image = json["image"];
+    if(json["school_class_id"] is int) {
+      schoolClassId = json["school_class_id"];
     }
     deletedAt = json["deleted_at"];
     if(json["created_at"] is String) {
@@ -36,7 +42,9 @@ class Subject {
     final Map<String, dynamic> _data = <String, dynamic>{};
     _data["id"] = id;
     _data["name"] = name;
+    _data["is_important"] = isImportant;
     _data["image"] = image;
+    _data["school_class_id"] = schoolClassId;
     _data["deleted_at"] = deletedAt;
     _data["created_at"] = createdAt;
     _data["updated_at"] = updatedAt;

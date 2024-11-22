@@ -9,7 +9,7 @@ extension Subjects on Lists
       Subject(
         id: 1,
         name: "رياضيات",
-        image: AppAssets.subject1,
+        image: null,
         deletedAt: null,
         createdAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
         updatedAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
@@ -17,7 +17,7 @@ extension Subjects on Lists
       Subject(
         id: 2,
         name: "علوم",
-        image: AppAssets.subject2,
+        image: null,
         deletedAt: null,
         createdAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
         updatedAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
@@ -25,7 +25,7 @@ extension Subjects on Lists
       Subject(
         id: 3,
         name: "فيزياء",
-        image: AppAssets.subject3,
+        image: null,
         deletedAt: null,
         createdAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
         updatedAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
@@ -33,7 +33,7 @@ extension Subjects on Lists
       Subject(
         id: 4,
         name: "إنكليزي",
-        image: AppAssets.subject4,
+        image: null,
         deletedAt: null,
         createdAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
         updatedAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
@@ -41,7 +41,7 @@ extension Subjects on Lists
       Subject(
         id: 5,
         name: "كيمياء",
-        image: AppAssets.subject7,
+        image: null,
         deletedAt: null,
         createdAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
         updatedAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),

@@ -1,4 +1,5 @@
 import 'package:albasheer/Features/exams/view/passed_exams_page.dart';
+import 'package:albasheer/Features/home/controller/importantSubjects/important_subjects_cubit.dart';
 import 'package:albasheer/Features/home/view/home_page.dart';
 import 'package:albasheer/Features/profile/view/profile_page.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +42,8 @@ class HomeLayoutWrapper extends StatelessWidget
     (
       providers: 
       [
-        BlocProvider(create: (context) => BottomNavCubit()),
+        BlocProvider(create: (context) => BottomNavCubit()), 
+        BlocProvider(create: (context) => ImportantSubjectsCubit()..getSubjects()), 
       ], 
       child: const HomeLayout()
     );

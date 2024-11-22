@@ -75,6 +75,7 @@ class Api
     {
       headers.addAll(
       {
+        'Accept': 'application/json',
         'Authorization': 'Bearer $token',
       });
     }

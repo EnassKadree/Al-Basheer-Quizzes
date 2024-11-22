@@ -1,5 +1,5 @@
 import 'package:albasheer/Core/Extensions/space_extension.dart';
-import 'package:albasheer/Features/auth/controller/Classes/classes_cubit.dart';
+import 'package:albasheer/Features/auth/controller/classes/classes_cubit.dart';
 import 'package:albasheer/Features/auth/controller/login/login_cubit.dart';
 import 'package:albasheer/Features/auth/controller/register/register_cubit.dart';
 import 'package:albasheer/Features/auth/controller/selectedClass/selected_class_cubit.dart';
