@@ -44,7 +44,7 @@ class ImportantSubjects extends StatelessWidget {
                     child: ListView.builder(
                       shrinkWrap: true,
                       scrollDirection: Axis.horizontal,
-                      itemCount: 5,
+                      itemCount: subjects.length,
                       itemBuilder: (context, index) {
                         return ImportantSubjectCircle(subject: subjects[index])
                             .staggerListVertical(index);

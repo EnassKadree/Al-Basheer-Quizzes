@@ -1,14 +1,13 @@
-
-class Class {
+class SchoolClass {
   int? id;
   String? name;
   dynamic deletedAt;
   String? createdAt;
   String? updatedAt;
 
-  Class({this.id, this.name, this.deletedAt, this.createdAt, this.updatedAt});
+  SchoolClass({this.id, this.name, this.deletedAt, this.createdAt, this.updatedAt});
 
-  Class.fromJson(Map<String, dynamic> json) {
+  SchoolClass.fromJson(Map<String, dynamic> json) {
     if(json["id"] is int) {
       id = json["id"];
     }
@@ -24,17 +23,17 @@ class Class {
     }
   }
 
-  static List<Class> fromList(List<Map<String, dynamic>> list) {
-    return list.map(Class.fromJson).toList();
+  static List<SchoolClass> fromList(List<Map<String, dynamic>> list) {
+    return list.map(SchoolClass.fromJson).toList();
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["name"] = name;
-    _data["deleted_at"] = deletedAt;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    return _data;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["id"] = id;
+    data["name"] = name;
+    data["deleted_at"] = deletedAt;
+    data["created_at"] = createdAt;
+    data["updated_at"] = updatedAt;
+    return data;
   }
 }

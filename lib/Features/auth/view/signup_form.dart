@@ -37,7 +37,7 @@ class SignUpForm extends StatelessWidget {
     }, builder: (context, state) {
       return CustomProgressIndicator(
         inAsyncCall: state is RegisterLoading,
-        child: BlocBuilder<SelectedClassCubit, Class?>
+        child: BlocBuilder<SelectedClassCubit, SchoolClass?>
         (
           builder: (context, selectedClass) 
           {
@@ -89,7 +89,7 @@ class SignUpForm extends StatelessWidget {
     });
   }
 
-  register(Class? selectedClass, RegisterCubit cubit) async
+  register(SchoolClass? selectedClass, RegisterCubit cubit) async
   {
     if(cubit.formKey.currentState!.validate() && selectedClass != null)
     {

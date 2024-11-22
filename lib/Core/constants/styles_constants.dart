@@ -89,4 +89,18 @@ abstract class StylesConsts
     fontFamily: 'Cairo',
     fontSize: 12
   );
+
+  static const TextStyle userInfoContent = TextStyle
+  (
+    color: AppColors.midNavyColor,
+    fontFamily: 'Cairo',
+    fontSize: 18
+  );
+
+  static const TextStyle userInfoTitle = TextStyle
+  (
+    color: AppColors.yellowColor,
+    fontFamily: 'Cairo',
+    fontSize: 12
+  );
 }

@@ -2,10 +2,10 @@ import 'package:bloc/bloc.dart';
 
 import '../../../app/model/class.dart';
 
-class SelectedClassCubit extends Cubit<Class?> {
+class SelectedClassCubit extends Cubit<SchoolClass?> {
   SelectedClassCubit() : super(null);
 
-  void selectClass(Class? selectedClass) {
+  void selectClass(SchoolClass? selectedClass) {
     emit(selectedClass);
   }
 }

@@ -38,14 +38,6 @@ extension Subjects on Lists
         createdAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
         updatedAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
       ),
-      Subject(
-        id: 5,
-        name: "كيمياء",
-        image: null,
-        deletedAt: null,
-        createdAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
-        updatedAt: DateTime.parse("2024-11-21T15:12:45.000000Z").toString(),
-      ),
     ];
   }
 }

@@ -1,4 +1,8 @@
 
+import 'package:albasheer/Core/Extensions/context_extension.dart';
+import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
+import 'package:albasheer/Features/app/data%20source/user_data_source.dart';
+import 'package:albasheer/Features/auth/view/auth_home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -17,17 +21,22 @@ class CustomHomeAppBar extends StatelessWidget implements PreferredSizeWidget
     return AppBar
     (
       elevation: 0,
+      backgroundColor: Colors.transparent,
       centerTitle: false,
-      title: Image.asset(AppAssets.logo2String, width: 100,),
+      title: Image.asset(AppAssets.logo2String, width: 100,).staggerListVertical(0),
       actions: 
       [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: IconButton
           (
-            onPressed: (){}, 
+            onPressed: ()
+            {
+              UserDataSource().clearUser();
+              context.pushAndRemoveAll(const AuthHomePageWrapper());
+            }, 
             icon: const Icon(Iconsax.logout)
-          ),
+          ).staggerListVertical(1),
         )
       ]
     );

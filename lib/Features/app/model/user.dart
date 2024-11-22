@@ -1,3 +1,5 @@
+import 'class.dart';
+
 class User {
   String? token;
   Student? student;
@@ -18,12 +20,12 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["token"] = token;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["token"] = token;
     if(student != null) {
-      _data["student"] = student?.toJson();
+      data["student"] = student?.toJson();
     }
-    return _data;
+    return data;
   }
 }
 
@@ -38,8 +40,9 @@ class Student {
   dynamic deletedAt;
   String? createdAt;
   String? updatedAt;
+  SchoolClass? schoolClass;
 
-  Student({this.id, this.name, this.image, this.username, this.status, this.phone, this.schoolClassId, this.deletedAt, this.createdAt, this.updatedAt});
+  Student({this.id, this.name, this.image, this.username, this.status, this.phone, this.schoolClassId, this.deletedAt, this.createdAt, this.updatedAt, this.schoolClass});
 
   Student.fromJson(Map<String, dynamic> json) {
     if(json["id"] is int) {
@@ -68,6 +71,9 @@ class Student {
     if(json["updated_at"] is String) {
       updatedAt = json["updated_at"];
     }
+    if(json["class"] is Map) {
+      schoolClass = json["class"] == null ? null : SchoolClass.fromJson(json["class"]);
+    }
   }
 
   static List<Student> fromList(List<Map<String, dynamic>> list) {
@@ -75,17 +81,20 @@ class Student {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["name"] = name;
-    _data["image"] = image;
-    _data["username"] = username;
-    _data["status"] = status;
-    _data["phone"] = phone;
-    _data["school_class_id"] = schoolClassId;
-    _data["deleted_at"] = deletedAt;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
-    return _data;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["id"] = id;
+    data["name"] = name;
+    data["image"] = image;
+    data["username"] = username;
+    data["status"] = status;
+    data["phone"] = phone;
+    data["school_class_id"] = schoolClassId;
+    data["deleted_at"] = deletedAt;
+    data["created_at"] = createdAt;
+    data["updated_at"] = updatedAt;
+    if(schoolClass != null) {
+      data["class"] = schoolClass?.toJson();
+    }
+    return data;
   }
 }

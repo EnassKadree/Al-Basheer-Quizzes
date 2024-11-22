@@ -2,10 +2,10 @@ part of 'lists.dart';
 
 extension Classes on Lists
 {
-  List<Class> dummyClasses()
+  List<SchoolClass> dummyClasses()
   {
     return  [
-    Class(
+    SchoolClass(
       id: 1,
       name: "بكلوريا علمي",
       deletedAt: null,

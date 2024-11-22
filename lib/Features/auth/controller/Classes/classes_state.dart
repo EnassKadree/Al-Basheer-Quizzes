@@ -13,7 +13,7 @@ final class ClassesFailure extends ClassesState
 }
 final class ClassesSuccess extends ClassesState 
 {
-  final List<Class> classes;
+  final List<SchoolClass> classes;
 
   ClassesSuccess(this.classes);
 }

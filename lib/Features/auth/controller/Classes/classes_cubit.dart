@@ -21,8 +21,8 @@ class ClassesCubit extends Cubit<ClassesState>
       Map<String,dynamic> response = await Api().getWithoutToken(url: endPoint);
       if (response['data'] is List) 
       {
-        List<Class> classes = (response['data'] as List)
-            .map((data) => Class.fromJson(data))
+        List<SchoolClass> classes = (response['data'] as List)
+            .map((data) => SchoolClass.fromJson(data))
             .toList();
         emit(ClassesSuccess(classes));
       }

@@ -29,7 +29,7 @@ class ClassesDropDownBuilder extends StatelessWidget {
         {
           return SomeThingWentWrongWidget(onPressed: () => context.read<ClassesCubit>().getClasses);
         }
-        List<Class> classes = state is ClassesSuccess? state.classes : Lists().dummyClasses();
+        List<SchoolClass> classes = state is ClassesSuccess? state.classes : Lists().dummyClasses();
         return Skeletonizer
         (
           enabled: state is! ClassesSuccess,

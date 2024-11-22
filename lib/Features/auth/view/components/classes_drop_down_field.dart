@@ -13,8 +13,8 @@ class ClassesDropDownField extends StatelessWidget {
   });
 
   final String text;
-  final List<Class> items;
-  final Class? selectedClass;
+  final List<SchoolClass> items;
+  final SchoolClass? selectedClass;
 
   @override
   Widget build(BuildContext context) 
@@ -24,14 +24,14 @@ class ClassesDropDownField extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       width: double.infinity,
       constraints: const BoxConstraints(maxWidth: 250),
-      child: DropdownButtonFormField<Class>
+      child: DropdownButtonFormField<SchoolClass>
       (
         isExpanded: true,
         hint: Text(text, style: StylesConsts.dropDownText,),
         value: selectedClass,
         style: StylesConsts.dropDownText,
         items: items
-        .map((Class item) => DropdownMenuItem<Class>(
+        .map((SchoolClass item) => DropdownMenuItem<SchoolClass>(
               value: item,
               child: Row(
                 children: [
@@ -42,7 +42,7 @@ class ClassesDropDownField extends StatelessWidget {
               ),
             ))
         .toList(),
-        onChanged: (Class? newValue) 
+        onChanged: (SchoolClass? newValue) 
         {
           context.read<SelectedClassCubit>().selectClass(newValue);
         },

@@ -4,9 +4,7 @@ import 'package:albasheer/Core/constants/styles_constants.dart';
 import 'package:albasheer/Features/home/view/components/last_exams_list.dart';
 import 'package:flutter/material.dart';
 
-import '../../../Core/clipper/custom_clipper2.dart';
-import '../../../Core/constants/app_colors.dart';
-import '../../../Core/constants/shadows_constatns.dart';
+import 'components/background_container.dart';
 import 'components/important_subjects.dart';
 import 'components/start_exam_container.dart';
 
@@ -19,25 +17,7 @@ class HomePage extends StatelessWidget {
     (
       children: 
       [
-        ClipPath
-        (
-          clipper: CustomCurveClipper2(),
-          child: Container
-          (
-            padding: EdgeInsets.zero,
-            height: MediaQuery.of(context).size.height/2,
-            decoration: BoxDecoration
-            (
-              boxShadow: ShadowsConsts.sm,
-              gradient: const LinearGradient
-              (
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: AppColors.gradientColors
-              )
-            ),
-          ),
-        ),
+        const BackgroundContainer(),
         Column
         (
           children: 
@@ -50,6 +30,7 @@ class HomePage extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 children: 
                 [
+                  6.spaceH,
                   const Text('المواد الهامة', style: StylesConsts.midTitleText,).mainPadding.staggerListVertical(3),
                   6.spaceH,
                   const ImportantSubjects(),
