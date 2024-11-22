@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../constants/app_colors.dart';
+
 extension ListStringExtensions on List<String> {
   List<Text> get toWidget {
     List<Text> children = [];
@@ -7,6 +9,7 @@ extension ListStringExtensions on List<String> {
       children.add(Text(
         item,
         textAlign: TextAlign.center,
+        style: const TextStyle(color: AppColors.darkNavyColor),
       ));
     }
     return children;

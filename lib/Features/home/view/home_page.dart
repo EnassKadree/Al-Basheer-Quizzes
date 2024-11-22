@@ -1,7 +1,7 @@
 import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
-import 'package:albasheer/Features/home/view/components/last_exams_list.dart';
+import 'package:albasheer/Features/home/view/components/last_quizzes_list.dart';
 import 'package:flutter/material.dart';
 
 import 'components/background_container.dart';
@@ -37,7 +37,7 @@ class HomePage extends StatelessWidget {
                   8.spaceH,
                   const Text('الاختبارات الأخيرة', style: StylesConsts.midTitleText).mainPadding.staggerListVertical(4),
                   8.spaceH,
-                  const LastExamsList().mainPadding
+                  const LastQuizzesList().mainPadding
                 ],
               ),
             )

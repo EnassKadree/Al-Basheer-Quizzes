@@ -1,13 +1,15 @@
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
+import 'package:albasheer/Core/components/quiz_order_circle.dart';
 import 'package:albasheer/Core/constants/shadows_constatns.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
 import 'package:flutter/material.dart';
 
-import '../../../app/model/exam.dart';
+import '../../../app/model/last_quiz.dart';
 
-class LastExamContainer extends StatelessWidget {
-  const LastExamContainer({super.key, required this.exam, required this.index});
-  final Exam exam;
+
+class LastQuizContainer extends StatelessWidget {
+  const LastQuizContainer({super.key, required this.quiz, required this.index});
+  final LastQuiz quiz;
   final int index;
 
   @override
@@ -27,20 +29,21 @@ class LastExamContainer extends StatelessWidget {
         {
           
         },
+        leading: QuizOrderCircle(number: quiz.order.toString()),
         title: Text
         (
-          exam.subjectName ?? '',
+          quiz.unit?.subject?.name ?? '',
           style: StylesConsts.listTileTitle,
           overflow: TextOverflow.ellipsis,
           maxLines: 2,
         ),
         subtitle: Text(
-          exam.unitName ?? '',
+          quiz.unit?.name ?? '',
           style: StylesConsts.listTileContent,
           overflow: TextOverflow.ellipsis,
           maxLines: 1,
         ),
-        trailing: Text(exam.createdAt!.substring(0,10), style: StylesConsts.listTileTrailing,),
+        trailing: Text(quiz.createdAt!.substring(0,10), style: StylesConsts.listTileTrailing,),
       ),
     ).staggerListVertical(index);
   }

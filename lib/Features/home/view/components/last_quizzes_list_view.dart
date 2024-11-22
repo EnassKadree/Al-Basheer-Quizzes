@@ -1,23 +1,22 @@
 
 import 'package:albasheer/Core/constants/styles_constants.dart';
-import 'package:albasheer/Features/home/view/components/last_exam_container.dart';
+import 'package:albasheer/Features/app/model/last_quiz.dart';
+import 'package:albasheer/Features/home/view/components/last_quiz_container.dart';
 import 'package:flutter/material.dart';
 
-import '../../../app/model/exam.dart';
 
-
-class LastExamsListView extends StatelessWidget 
+class LastQuizzesListView extends StatelessWidget 
 {
-  const LastExamsListView({
+  const LastQuizzesListView({
     super.key,
-    required this.count, required this.exams,
+    required this.count, required this.quizzes,
   });
-  final List<Exam> exams; 
+  final List<LastQuiz> quizzes; 
   final int count;
 
   @override
   Widget build(BuildContext context) {
-    if(exams.isNotEmpty)
+    if(quizzes.isNotEmpty)
     {
       return ListView.builder
       (
@@ -27,7 +26,7 @@ class LastExamsListView extends StatelessWidget
         itemCount: count,
         itemBuilder: (context, index) 
         {
-          return LastExamContainer(exam: exams[index], index: index,);
+          return LastQuizContainer(quiz: quizzes[index], index: index,);
         }
       );
     }

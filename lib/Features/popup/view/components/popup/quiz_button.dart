@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
 
+import '../../../../../Core/components/quiz_order_circle.dart';
 import '../../../../../Core/constants/app_colors.dart';
 import '../../../controller/popup/pop_up_stepper_cubit.dart';
 
@@ -48,12 +49,7 @@ class QuizButton extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               6.spaceW,
-              CircleAvatar
-              (
-                backgroundColor: AppColors.lightYellowColor.withOpacity(.3),
-                child: Text(quiz.order.toString(), 
-                style: StylesConsts.listTileTitle,)
-              ),
+              QuizOrderCircle(number: quiz.order.toString())
             ],
           ),
         ),
