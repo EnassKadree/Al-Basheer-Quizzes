@@ -1,5 +1,6 @@
 
 import 'package:albasheer/Core/Extensions/space_extension.dart';
+import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
 import 'package:flutter/material.dart';
 
@@ -61,7 +62,7 @@ class ImportantSubjects extends StatelessWidget {
                       ],
                     ),
                   ),
-                );
+                ).staggerListVertical(index);
               }
             ),
           ),

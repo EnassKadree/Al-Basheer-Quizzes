@@ -35,7 +35,6 @@ abstract class StylesConsts
 
   static const TextStyle tabText = TextStyle
   (
-    
     fontSize: 18,
     fontWeight: FontWeight.bold
   );
@@ -68,5 +67,26 @@ abstract class StylesConsts
     color: AppColors.midNavyColor,
     fontFamily: 'Cairo',
     fontSize: 14
+  );
+
+  static const TextStyle listTileTitle = TextStyle
+  (
+    color: AppColors.midNavyColor,
+    fontFamily: 'Cairo',
+    fontSize: 16
+  );
+
+  static TextStyle listTileContent = TextStyle
+  (
+    color: AppColors.yellowColor.withOpacity(.8),
+    fontFamily: 'Cairo',
+    fontSize: 14
+  );
+
+  static TextStyle listTileTrailing = TextStyle
+  (
+    color: AppColors.greyColor.withOpacity(.6),
+    fontFamily: 'Cairo',
+    fontSize: 12
   );
 }

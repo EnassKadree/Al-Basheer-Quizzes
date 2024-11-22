@@ -1,5 +1,6 @@
 import 'package:albasheer/Core/Extensions/context_extension.dart';
 import 'package:albasheer/Core/Extensions/space_extension.dart';
+import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Core/constants/app_assets.dart';
 import 'package:albasheer/Core/constants/app_colors.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
@@ -17,7 +18,7 @@ class StartExamContainer extends StatelessWidget
   {
     return Container
     (
-      padding: const EdgeInsets.only(top: 64, bottom: 52),
+      padding: const EdgeInsets.only(top: 64, bottom: 32),
       margin: const EdgeInsets.symmetric(horizontal: 20),
       alignment: Alignment.center,
       child: Column
@@ -27,17 +28,17 @@ class StartExamContainer extends StatelessWidget
           const Text(
             'اختبر نفسك بنفسك!',
             style: StylesConsts.lightMidTitleText
-          ),
+          ).staggerListVertical(0),
           7.spaceH,
           const Text(
             'اختر اختباراً لأي مادة وفي أي وقت',
             style: StylesConsts.lightDisplayTextSm
-          ),
+          ).staggerListVertical(1),
           Divider(
             height: 42,
             thickness: 0.5,
             color: context.colorScheme.secondaryContainer.withOpacity(0.6),
-          ),
+          ).staggerListVertical(2),
           Stack(
             alignment: Alignment.center,
             children: [
@@ -50,7 +51,7 @@ class StartExamContainer extends StatelessWidget
                       3,
                       (index) => Align(
                         widthFactor: 0.7,
-                        child: CustomImageWithBorder(image: '${AppAssets.subjectsBase}${index+5}.jpeg',),
+                        child: CustomImageWithBorder(image: '${AppAssets.subjectsBase}${index+5}.jpeg',).staggerListVertical(index),
                       ),
                     ),
                   ),
@@ -62,13 +63,13 @@ class StartExamContainer extends StatelessWidget
                       3,
                       (index) => Align(
                         widthFactor: 0.7,
-                        child: CustomImageWithBorder(image: '${AppAssets.subjectsBase}${index+1}.jpeg',),
+                        child: CustomImageWithBorder(image: '${AppAssets.subjectsBase}${index+1}.jpeg',).staggerListVertical(index),
                       ),
                     ),
                   ),
                 ],
               ),
-              const CustomImageWithBorder(image: AppAssets.subject4)
+              const CustomImageWithBorder(image: AppAssets.subject4).staggerListVertical(6)
             ],
           ),
           20.spaceH,
@@ -83,7 +84,7 @@ class StartExamContainer extends StatelessWidget
             ),
             onPressed: (){}, 
             child: const Text('ابدأ اختباراً جديداً')
-          )
+          ).staggerListVertical(3)
         ],
       ),
     );

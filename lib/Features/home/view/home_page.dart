@@ -1,6 +1,7 @@
 import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
+import 'package:albasheer/Features/home/view/components/last_exams_list.dart';
 import 'package:flutter/material.dart';
 
 import '../../../Core/clipper/custom_clipper2.dart';
@@ -41,7 +42,6 @@ class HomePage extends StatelessWidget {
         (
           children: 
           [
-            12.spaceH,
             const StartExamContainer(),
             Expanded(
               child: ListView
@@ -50,9 +50,13 @@ class HomePage extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 children: 
                 [
-                  const Text('المواد الهامة', style: StylesConsts.midTitleText,).mainPadding,
+                  const Text('المواد الهامة', style: StylesConsts.midTitleText,).mainPadding.staggerListVertical(3),
                   6.spaceH,
                   const ImportantSubjects(),
+                  8.spaceH,
+                  const Text('الاختبارات الأخيرة', style: StylesConsts.midTitleText).mainPadding.staggerListVertical(4),
+                  8.spaceH,
+                  const LastExamsList().mainPadding
                 ],
               ),
             )
