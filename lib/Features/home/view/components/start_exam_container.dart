@@ -26,7 +26,8 @@ class StartExamContainer extends StatelessWidget
           clipper: CustomCurveClipper2(),
           child: Container
           (
-            height: MediaQuery.of(context).size.height/2.5,
+            padding: EdgeInsets.zero,
+            height: MediaQuery.of(context).size.height/2,
             decoration: BoxDecoration
             (
               boxShadow: ShadowsConsts.sm,
@@ -41,20 +42,9 @@ class StartExamContainer extends StatelessWidget
         ),
         Container
         (
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
           margin: const EdgeInsets.symmetric(horizontal: 20),
           alignment: Alignment.center,
-          // decoration: BoxDecoration
-          // (
-          //   borderRadius: const BorderRadius.all(Radius.circular(10)),
-          //   boxShadow: ShadowsConsts.sm,
-          //   gradient: const LinearGradient
-          //   (
-          //     begin: Alignment.topLeft,
-          //     end: Alignment.bottomRight,
-          //     colors: AppColors.gradientColors
-          //   )
-          // ),
           child: Column
           (
             crossAxisAlignment: CrossAxisAlignment.center,

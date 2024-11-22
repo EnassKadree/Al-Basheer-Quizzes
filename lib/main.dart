@@ -1,11 +1,13 @@
 import 'package:albasheer/Features/app/data%20source/user_data_source.dart';
 import 'package:albasheer/Features/home/view/home_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'Core/constants/app_colors.dart';
 import 'Core/di/di.dart';
 import 'Core/theme/theme.dart';
 import 'Features/app/model/user.dart';
@@ -15,6 +17,11 @@ import 'Features/auth/view/auth_home_page.dart';
 late SharedPreferences prefs;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: AppColors.darkNavyColor, 
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark
+  ));
   prefs = await SharedPreferences.getInstance();
 
   final User? user = UserDataSource().getUser();

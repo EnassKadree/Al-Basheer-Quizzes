@@ -10,6 +10,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView
     (
+      padding: EdgeInsets.zero,
       children: 
       [
         12.spaceH,
