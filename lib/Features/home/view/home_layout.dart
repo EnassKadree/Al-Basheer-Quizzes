@@ -1,4 +1,4 @@
-import 'package:albasheer/Features/exams/view/passed_exams_page.dart';
+import 'package:albasheer/Features/passedQuizzes/view/passed_quizzes.dart';
 import 'package:albasheer/Features/home/controller/importantSubjects/important_subjects_cubit.dart';
 import 'package:albasheer/Features/home/controller/lastQuizzes/last_quizzes_cubit.dart';
 import 'package:albasheer/Features/home/view/home_page.dart';
@@ -11,7 +11,7 @@ import 'components/custom_bottom_navigation_bar.dart';
 
 class HomeLayout extends StatelessWidget {
   const HomeLayout({super.key});
-  static const _pages = [HomePage(), PassedExamsPage(), ProfilePage()];
+  static const _pages = [HomePage(), PassedQuizzesPage(), ProfilePage()];
 
   @override
   Widget build(BuildContext context) 

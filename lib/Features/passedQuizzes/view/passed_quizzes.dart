@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class PassedExamsPage extends StatelessWidget {
-  const PassedExamsPage({super.key});
+class PassedQuizzesPage extends StatelessWidget {
+  const PassedQuizzesPage({super.key});
 
   @override
   Widget build(BuildContext context) {
