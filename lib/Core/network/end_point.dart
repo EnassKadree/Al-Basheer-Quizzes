@@ -31,4 +31,5 @@ abstract class EndPoint
 
   // OTHER
   static const String domainName = 'al-basheer-quizzes.mouhannadabdalrhem.online';
+  static const String storageUrl = 'https://al-basheer-quizzes.mouhannadabdalrhem.online/storage/';
 }

@@ -5,6 +5,8 @@ import 'package:iconsax/iconsax.dart';
 
 import '../../../../Core/constants/app_colors.dart';
 import '../../../../Core/constants/styles_constants.dart';
+import '../../../../Core/functions/functions.dart';
+import '../../../../Core/network/end_point.dart';
 import '../../../app/model/subject.dart';
 
 class ImportantSubjectCircle extends StatelessWidget {
@@ -24,17 +26,25 @@ class ImportantSubjectCircle extends StatelessWidget {
         child: Column(
           children: [
             Container(
+              height: 68,
+              width: 68,
+              clipBehavior: Clip.hardEdge,
               decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      width: 1.5,
-                      color: AppColors.midNavyColor)),
-              child: CircleAvatar(
-                backgroundColor: AppColors.yellowColor.withOpacity(.5),
-                radius: 32,
-                backgroundImage: subject.image != null ?
-                    NetworkImage(subject.image) : null,
-                child: subject.image == null ? const Icon(Iconsax.book_1, color: Colors.white,) : null,
+                color: AppColors.lightYellowColor.withOpacity(.5),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: AppColors.midNavyColor.withOpacity(.8),
+                  width: 1.5,
+                  strokeAlign: BorderSide.strokeAlignOutside,
+                ),
+              ),
+              child: CircleAvatar
+              (
+                radius: 52,
+                backgroundColor: const Color(0xFFdec9a0),
+                child: subject.image != null ?
+                      Functions().loadImage('${EndPoint.storageUrl}${subject.image}') : 
+                      const Icon(Iconsax.book_1, color: Colors.white,),
               ),
             ),
             2.spaceH,
