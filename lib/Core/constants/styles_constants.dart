@@ -103,4 +103,25 @@ abstract class StylesConsts
     fontFamily: 'Cairo',
     fontSize: 12
   );
+
+  static const TextStyle questionText = TextStyle
+  (
+    color: AppColors.darkNavyColor,
+    fontFamily: 'Cairo',
+    fontSize: 24
+  );
+
+  static const TextStyle trueResultTitle = TextStyle
+  (
+    color: AppColors.lightNavyColor,
+    fontFamily: 'Cairo',
+    fontSize: 32
+  );
+
+  static TextStyle falseResultTitle = TextStyle
+  (
+    color: AppColors.errorColor,
+    fontFamily: 'Cairo',
+    fontSize: 32
+  );
 }

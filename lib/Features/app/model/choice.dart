@@ -1,10 +1,10 @@
-class Choices {
+class Choice {
   String? content;
   bool? isTrue;
 
-  Choices({this.content, this.isTrue});
+  Choice({this.content, this.isTrue});
 
-  Choices.fromJson(Map<String, dynamic> json) {
+  Choice.fromJson(Map<String, dynamic> json) {
     if(json["content"] is String) {
       content = json["content"];
     }
@@ -13,14 +13,14 @@ class Choices {
     }
   }
 
-  static List<Choices> fromList(List<Map<String, dynamic>> list) {
-    return list.map(Choices.fromJson).toList();
+  static List<Choice> fromList(List<Map<String, dynamic>> list) {
+    return list.map(Choice.fromJson).toList();
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["content"] = content;
-    _data["is_true"] = isTrue;
-    return _data;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["content"] = content;
+    data["is_true"] = isTrue;
+    return data;
   }
 }

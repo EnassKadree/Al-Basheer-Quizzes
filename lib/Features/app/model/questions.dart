@@ -7,7 +7,7 @@ class Question {
   dynamic deletedAt;
   String? createdAt;
   String? updatedAt;
-  List<Choices>? choices;
+  List<Choice>? choices;
 
   Question({this.id, this.content, this.quizId, this.deletedAt, this.createdAt, this.updatedAt, this.choices});
 
@@ -29,7 +29,7 @@ class Question {
       updatedAt = json["updated_at"];
     }
     if(json["choices"] is List) {
-      choices = json["choices"] == null ? null : (json["choices"] as List).map((e) => Choices.fromJson(e)).toList();
+      choices = json["choices"] == null ? null : (json["choices"] as List).map((e) => Choice.fromJson(e)).toList();
     }
   }
 
@@ -38,16 +38,16 @@ class Question {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["content"] = content;
-    _data["quiz_id"] = quizId;
-    _data["deleted_at"] = deletedAt;
-    _data["created_at"] = createdAt;
-    _data["updated_at"] = updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["id"] = id;
+    data["content"] = content;
+    data["quiz_id"] = quizId;
+    data["deleted_at"] = deletedAt;
+    data["created_at"] = createdAt;
+    data["updated_at"] = updatedAt;
     if(choices != null) {
-      _data["choices"] = choices?.map((e) => e.toJson()).toList();
+      data["choices"] = choices?.map((e) => e.toJson()).toList();
     }
-    return _data;
+    return data;
   }
 }

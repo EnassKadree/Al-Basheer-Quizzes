@@ -1,8 +1,10 @@
 
+import 'package:albasheer/Core/Extensions/context_extension.dart';
 import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
 import 'package:albasheer/Features/app/model/quiz.dart';
 import 'package:albasheer/Features/popup/controller/chooseQuiz/choose_quiz_cubit.dart';
+import 'package:albasheer/Features/quizzes/view/quiz_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,11 +25,12 @@ class QuizButton extends StatelessWidget {
   {
     return InkWell
     (
-      onTap: () 
+      onTap: () async
       {
         final bookingCubit = context.read<ChooseQuizCubit>();
         bookingCubit.updateQuiz(quiz);
         context.read<PopUpStepperCubit>().increaseIndex();
+        context.push(QuizScreenWrapper(quizId: quiz.id!,));
       },
       child: Ink(
         padding: const EdgeInsets.symmetric(

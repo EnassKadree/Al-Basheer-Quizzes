@@ -6,8 +6,8 @@ import 'package:albasheer/Features/popup/controller/chooseQuiz/choose_quiz_cubit
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:iconsax/iconsax.dart';
 
+import '../../../../../Core/components/subject_image.dart';
 import '../../../../../Core/constants/app_colors.dart';
 import '../../../controller/popup/pop_up_stepper_cubit.dart';
 
@@ -40,12 +40,7 @@ class SubjectButton extends StatelessWidget {
         child: Center(
           child: Row(
             children: [
-              CircleAvatar
-              (
-                backgroundColor: AppColors.yellowColor.withOpacity(.5),
-                backgroundImage: subject.image!= null ? NetworkImage(subject.image) : null,
-                child: subject.image == null ? const Icon(Iconsax.book_1) : null
-              ),
+              SubjectImage(size: 52, hasBorder: false, subject: subject),
               10.spaceW,
               Expanded(
                 child: Text(
