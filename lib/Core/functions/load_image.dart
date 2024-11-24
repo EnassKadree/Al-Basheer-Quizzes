@@ -3,11 +3,17 @@ part of'functions.dart';
 
 extension LoadImage on Functions
 {
-  Image? loadImage(String uri) {
-    try {
-      return Image.network(uri, width: 32,);
-    } catch (e) {
-      return null;
-    }
+  Widget loadImage(String uri) {
+    return Image.network(
+      uri,
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return const Icon(Iconsax.book_1);
+      },
+      errorBuilder: (context, error, stackTrace) {
+        return const Icon(Iconsax.info_circle);
+      },
+      width: 32,
+    );
   }
 }
