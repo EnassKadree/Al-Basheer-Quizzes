@@ -1,7 +1,7 @@
 import 'package:albasheer/Features/app/model/unit.dart';
-import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 
+import '../../../../Core/base/base_cubit.dart';
 import '../../../../Core/network/api.dart';
 import '../../../../Core/network/end_point.dart';
 import '../../../app/data source/user_data_source.dart';
@@ -9,7 +9,7 @@ import '../../../app/model/user.dart';
 
 part 'units_state.dart';
 
-class UnitsCubit extends Cubit<UnitsState> {
+class UnitsCubit extends BaseCubit<UnitsState> {
   UnitsCubit() : super(UnitsInitial());
 
     final String endPoint = '${EndPoint.baseUrl}${EndPoint.units}';

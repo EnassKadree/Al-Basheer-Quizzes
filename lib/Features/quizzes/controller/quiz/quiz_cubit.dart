@@ -1,12 +1,12 @@
 import 'package:albasheer/Features/app/model/choice.dart';
-import 'package:bloc/bloc.dart';
 
+import '../../../../Core/base/base_cubit.dart';
 import '../../../app/model/questions.dart';
 
 part 'quiz_state.dart';
 
 
-class QuizCubit extends Cubit<QuizState> {
+class QuizCubit extends BaseCubit<QuizState> {
   final int quizId;
   late final Stopwatch _stopwatch;
 

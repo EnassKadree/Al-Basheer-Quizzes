@@ -1,7 +1,7 @@
 import 'package:albasheer/Features/app/model/subject.dart';
-import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 
+import '../../../../Core/base/base_cubit.dart';
 import '../../../../Core/network/api.dart';
 import '../../../../Core/network/end_point.dart';
 import '../../../app/data source/user_data_source.dart';
@@ -9,7 +9,7 @@ import '../../../app/model/user.dart';
 
 part 'important_subjects_state.dart';
 
-class ImportantSubjectsCubit extends Cubit<ImportantSubjectsState> 
+class ImportantSubjectsCubit extends BaseCubit<ImportantSubjectsState> 
 {
   ImportantSubjectsCubit() : super(ImportantSubjectsInitial());
 

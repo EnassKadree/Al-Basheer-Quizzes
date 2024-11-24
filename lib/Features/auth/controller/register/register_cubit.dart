@@ -1,12 +1,12 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../Core/base/base_cubit.dart';
 import '../../../../Core/network/api.dart';
 import '../../../../Core/network/end_point.dart';
 
 part 'register_state.dart';
 
-class RegisterCubit extends Cubit<RegisterState> 
+class RegisterCubit extends BaseCubit<RegisterState> 
 {
   RegisterCubit() : super(RegisterInitial());
 

@@ -1,13 +1,13 @@
 import 'package:albasheer/Core/network/end_point.dart';
-import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 
+import '../../../../Core/base/base_cubit.dart';
 import '../../../../Core/network/api.dart';
 import '../../../app/model/class.dart';
 
 part 'classes_state.dart';
 
-class ClassesCubit extends Cubit<ClassesState> 
+class ClassesCubit extends BaseCubit<ClassesState> 
 {
   ClassesCubit() : super(ClassesInitial());
   final String endPoint = '${EndPoint.baseUrl}${EndPoint.classes}';

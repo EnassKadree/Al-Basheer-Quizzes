@@ -1,6 +1,6 @@
-import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 
+import '../../../../Core/base/base_cubit.dart';
 import '../../../../Core/network/api.dart';
 import '../../../../Core/network/end_point.dart';
 import '../../../app/data source/user_data_source.dart';
@@ -9,7 +9,7 @@ import '../../../app/model/user.dart';
 
 part 'subjects_state.dart';
 
-class SubjectsCubit extends Cubit<SubjectsState> {
+class SubjectsCubit extends BaseCubit<SubjectsState> {
   SubjectsCubit() : super(SubjectsInitial());
 
   final String endPoint = '${EndPoint.baseUrl}${EndPoint.subjects}';

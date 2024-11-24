@@ -1,15 +1,15 @@
 import 'package:albasheer/Features/app/data%20source/user_data_source.dart';
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 
+import '../../../../Core/base/base_cubit.dart';
 import '../../../../Core/network/api.dart';
 import '../../../../Core/network/end_point.dart';
 import '../../../app/model/user.dart';
 
 part 'login_state.dart';
 
-class LoginCubit extends Cubit<LoginState> {
+class LoginCubit extends BaseCubit<LoginState> {
   LoginCubit() : super(LoginInitial());
 
   final String endPoint = '${EndPoint.baseUrl}${EndPoint.login}';
