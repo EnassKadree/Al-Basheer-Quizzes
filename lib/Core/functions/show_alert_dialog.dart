@@ -1,6 +1,6 @@
 part of 'functions.dart';
 
-extension ShowErrorDialog on  Functions
+extension ShowAlertDialog on  Functions
 {
   Future<dynamic> showAlertDialog(BuildContext context, bool state, String message) 
   {

@@ -18,7 +18,7 @@ import '../constants/styles_constants.dart';
 
 part 'formatter.dart';
 part 'input_validator.dart';
-part 'show_error_dialog.dart';
+part 'show_alert_dialog.dart';
 part 'show_modal_sheet.dart';
 part 'show_snack_bar.dart';
 part 'show_choose_quiz_dialog.dart';
