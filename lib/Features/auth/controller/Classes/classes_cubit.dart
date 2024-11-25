@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:albasheer/Core/network/end_point.dart';
 import 'package:meta/meta.dart';
@@ -16,29 +15,23 @@ class ClassesCubit extends BaseCubit<ClassesState>
 
   Future<void> getClasses() async
   {
-    try
-    {
-      emit(ClassesLoading());
+    emit(ClassesLoading());
 
-      Map<String,dynamic> response = await Api().getWithoutToken(url: endPoint);
-      if (response['data'] is List) 
+    await executeWithCatch
+    (
+      action: () async
       {
-        List<SchoolClass> classes = (response['data'] as List)
-            .map((data) => SchoolClass.fromJson(data))
-            .toList();
+        Map<String,dynamic> response = await Api().getWithoutToken(url: endPoint);
+
+        List<SchoolClass> classes = parseResponse<SchoolClass>
+        (
+          response: response,
+          fromJson: (data) => SchoolClass.fromJson(data),
+        );
         emit(ClassesSuccess(classes));
-      }
-    }
-    on SocketException catch (e) 
-    {
-      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
-        emit(ClassesFailure('لا يوجد اتصال بالإنترنت'));
-      } else {
-        emit(ClassesFailure('خطأ في الاتصال بالشبكة'));
-      }
-    } catch(e)
-      {
-        emit(ClassesFailure(e.toString().substring(10)));
-      }
+      }, 
+      emit: emit,
+      failureStateBuilder: (message) => ClassesFailure(message),
+    );
   }
 }

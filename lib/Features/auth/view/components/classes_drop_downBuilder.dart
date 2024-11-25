@@ -27,7 +27,7 @@ class ClassesDropDownBuilder extends StatelessWidget {
       {
         if(state is ClassesFailure)
         {
-          return SomeThingWentWrongWidget(onPressed: () => context.read<ClassesCubit>().getClasses);
+          return SomeThingWentWrongWidget(onPressed: () => context.read<ClassesCubit>().getClasses());
         }
         List<SchoolClass> classes = state is ClassesSuccess? state.classes : Lists().dummyClasses();
         return Skeletonizer

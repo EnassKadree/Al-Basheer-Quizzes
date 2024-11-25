@@ -1,12 +1,9 @@
-import 'dart:io';
-
 import 'package:albasheer/Features/app/model/unit.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../Core/base/base_cubit.dart';
 import '../../../../Core/network/api.dart';
 import '../../../../Core/network/end_point.dart';
-import '../../../app/data source/user_data_source.dart';
 import '../../../app/model/user.dart';
 
 part 'units_state.dart';
@@ -18,32 +15,24 @@ class UnitsCubit extends BaseCubit<UnitsState> {
 
   Future<void> getUnits(int subjectId) async
   {
-    try
-    {
-      emit(UnitsLoading());
+    emit(UnitsLoading());
 
-      User? user = UserDataSource().getUser();
-      if(user == null)
-      {emit(UnitsFailure('يرجى تسجيل الدخول أولاً')); return; }
-
-      Map<String,dynamic> response = await Api().get(url: '$endPoint?subject_id=$subjectId',token: user.token);
-      if (response['data'] is List) 
+    await executeWithCatch
+    (
+      action: () async
       {
-        List<Unit> units = (response['data'] as List)
-            .map((data) => Unit.fromJson(data))
-            .toList();
+        User? user = await requireUser();
+        Map<String,dynamic> response = await Api().get(url: '$endPoint?subject_id=$subjectId',token: user.token);
+
+        List<Unit> units = parseResponse<Unit>
+        (
+          response: response,
+          fromJson: (data) => Unit.fromJson(data),
+        );
         emit(UnitsSuccess(units));
-      }
-    }
-    on SocketException catch (e) {
-    if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
-      emit(UnitsFailure('لا يوجد اتصال بالإنترنت'));
-    } else {
-      emit(UnitsFailure('خطأ في الاتصال بالشبكة'));
-    }
-  } catch(e)
-    {
-      emit(UnitsFailure(e.toString().substring(10)));
-    }
+      }, 
+      emit: emit, 
+      failureStateBuilder: (message) => UnitsFailure(message)
+    );
   }
 }

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
 import '../../../../Core/base/base_cubit.dart';
@@ -22,13 +20,12 @@ class RegisterCubit extends BaseCubit<RegisterState>
 
   Future<void> register({required String name ,required String phone, required String username,required String password, required int  classId}) async 
   {
-    try 
-    {
-      emit(RegisterLoading()); 
-
-      Map<String, dynamic> body;
-      
-        body = 
+    emit(RegisterLoading()); 
+    await executeWithCatch
+    (
+      action: () async
+      {
+        Map<String, dynamic> body =
         {
           'name' : name,
           'username' : username,
@@ -37,19 +34,11 @@ class RegisterCubit extends BaseCubit<RegisterState>
           'school_class_id' : classId.toString()
         };
 
-      Map<String,dynamic> response = await Api().postWithoutTokenWithBody(url: endPoint, body: body);
-
-      emit(RegisterSuccess(response));
-    } on SocketException catch (e) 
-    {
-      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
-        emit(RegisterFailure('لا يوجد اتصال بالإنترنت'));
-      } else {
-        emit(RegisterFailure('خطأ في الاتصال بالشبكة'));
-      }
-    } catch (e) 
-      {
-        emit(RegisterFailure(e.toString().substring(10)));
-      }
+        Map<String,dynamic> response = await Api().postWithoutTokenWithBody(url: endPoint, body: body);
+        emit(RegisterSuccess(response));
+      }, 
+      emit: emit, 
+      failureStateBuilder: (message) => RegisterFailure(message)
+    );
   }
 }

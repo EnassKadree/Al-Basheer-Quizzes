@@ -1,11 +1,8 @@
-import 'dart:io';
-
 import 'package:meta/meta.dart';
 
 import '../../../../Core/base/base_cubit.dart';
 import '../../../../Core/network/api.dart';
 import '../../../../Core/network/end_point.dart';
-import '../../../app/data source/user_data_source.dart';
 import '../../../app/model/quiz.dart';
 import '../../../app/model/user.dart';
 
@@ -18,33 +15,24 @@ class QuizzesCubit extends BaseCubit<QuizzesState> {
 
   Future<void> getQuizzes(int unitId) async
   {
-    try
-    {
-      emit(QuizzesLoading());
+    emit(QuizzesLoading());
 
-      User? user = UserDataSource().getUser();
-      if(user == null)
-      {emit(QuizzesFailure('يرجى تسجيل الدخول أولاً')); return; }
-
-      Map<String,dynamic> response = await Api().get(url: '$endPoint?unit_id=$unitId',token: user.token);
-      if (response['data'] is List) 
+    await executeWithCatch
+    (
+      action: () async
       {
-        List<Quiz> quizzes = (response['data'] as List)
-            .map((data) => Quiz.fromJson(data))
-            .toList();
+        User user = await requireUser();
+        Map<String,dynamic> response = await Api().get(url: '$endPoint?unit_id=$unitId',token: user.token);
+
+        List<Quiz> quizzes = parseResponse<Quiz>
+        (
+          response: response,
+          fromJson: (data) => Quiz.fromJson(data),
+        );
         emit(QuizzesSuccess(quizzes));
-      }
-    }
-    on SocketException catch (e) 
-    {
-      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
-        emit(QuizzesFailure('لا يوجد اتصال بالإنترنت'));
-      } else {
-        emit(QuizzesFailure('خطأ في الاتصال بالشبكة'));
-      }
-    } catch(e)
-      {
-        emit(QuizzesFailure(e.toString().substring(10)));
-      }
+      }, 
+      emit: emit, 
+      failureStateBuilder: (message) => QuizzesFailure(message)
+    );
   }
 }
