@@ -6,7 +6,7 @@ class AppAssets
   static const String logo3String = 'assets/images/logos/logo3.jpg';
 
   // BACKGROUND
-  static const String background = 'assets/images/background/background.jpg';
+  static const String profile= 'assets/images/other/profile.png';
 
   // SUBJECTS
   static const String subjectsBase = 'assets/images/subjects/';

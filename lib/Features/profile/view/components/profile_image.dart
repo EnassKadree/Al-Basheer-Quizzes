@@ -1,6 +1,7 @@
 
+import 'package:albasheer/Core/constants/app_assets.dart';
+import 'package:albasheer/Core/constants/shadows_constatns.dart';
 import 'package:flutter/material.dart';
-import 'package:iconsax/iconsax.dart';
 
 import '../../../app/model/student.dart';
 
@@ -19,12 +20,16 @@ class ProfileImage extends StatelessWidget {
       child: CircleAvatar
       (
         radius: 80,
-        backgroundColor: const Color(0xFFdec9a0),
-        backgroundImage: student.image != null ? NetworkImage(student.image) : null,
-        child: student.image == null ? const Opacity
+        child: Container
         (
-          opacity: .9,
-          child: Icon(Iconsax.profile_circle, size: 150)) : null,
+          clipBehavior: Clip.hardEdge,
+          decoration: BoxDecoration
+          (
+            color: const Color.fromARGB(255, 255, 254, 245),
+            shape: BoxShape.circle,
+            boxShadow: ShadowsConsts.sm,
+          ),
+          child: Image.asset(AppAssets.profile)),
       ),
     );
   }
