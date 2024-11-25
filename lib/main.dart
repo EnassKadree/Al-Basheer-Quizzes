@@ -1,6 +1,7 @@
 import 'package:albasheer/Features/app/data%20source/user_data_source.dart';
 import 'package:albasheer/Features/home/view/home_layout.dart';
 import 'package:albasheer/Features/popup/controller/chooseQuiz/choose_quiz_cubit.dart';
+import 'package:albasheer/Features/quizzes/controller/add_quiz/add_quiz_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,8 +43,12 @@ class AlBasheer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      child: BlocProvider(
-        create: (context) => ChooseQuizCubit(),
+      child: MultiBlocProvider
+      (
+        providers: [
+          BlocProvider(create: (context) => ChooseQuizCubit(),),
+          BlocProvider(create: (context) => AddQuizCubit(),),
+        ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,

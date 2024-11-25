@@ -20,28 +20,37 @@ class ChoiceSubmitButton extends StatelessWidget {
         final cubit = context.read<QuizCubit>();
         return Padding(
         padding: const EdgeInsets.all(16),
-        child: CustomButton(
-          title: 'اختيار',
-          onPressed: () 
-          {
-            if (quizState.selectedChoice == null) 
+        child: AbsorbPointer
+        (
+          // absorbing: context.read<AddQuizCubit>().state is AddQuizLoading,
+          absorbing: false,
+          child: CustomButton(
+            title: 'اختيار',
+            onPressed: () 
             {
-              Functions().showSnackBar(context, 'قم باختيار إجابة أولاً');
-              return;
-            }
-            else 
-            {
-              showModalBottomSheet
-              (
-                isDismissible: false,
-                enableDrag: false,
-                context: context, 
-                builder: (context)
-                {
-                  return ResultModalSheet(cubit: cubit, status: quizState.selectedChoice!.isTrue!,);
-                });
-            }
-          },
+              if (quizState.selectedChoice == null) 
+              {
+                Functions().showSnackBar(context, 'قم باختيار إجابة أولاً');
+                return;
+              }
+              else 
+              {
+                showModalBottomSheet
+                (
+                  isDismissible: false,
+                  enableDrag: false,
+                  context: context, 
+                  builder: (context)
+                  {
+                    return ResultModalSheet
+                    (
+                      cubit: cubit, 
+                      status: quizState.selectedChoice!.isTrue!,
+                    );
+                  });
+              }
+            },
+          ),
         ));
       }
     );

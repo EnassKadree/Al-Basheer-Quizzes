@@ -19,11 +19,11 @@ class QuizState {
 
   QuizState copyWith({
     int? currentQuestionIndex,
+    int? totalQuestions,
     Duration? elapsedTime,
     int? mark,
-    int? totalQuestions,
     List<Question>? questions,
-    Choice? selectedChoice
+    Choice? selectedChoice,
   }) {
     return QuizState(
       currentQuestionIndex: currentQuestionIndex ?? this.currentQuestionIndex,
@@ -31,7 +31,7 @@ class QuizState {
       elapsedTime: elapsedTime ?? this.elapsedTime,
       mark: mark ?? this.mark,
       questions: questions ?? this.questions,
-      selectedChoice: selectedChoice ?? this.selectedChoice
+      selectedChoice: selectedChoice ?? this.selectedChoice,
     );
   }
 }

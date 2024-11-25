@@ -25,7 +25,6 @@ class QuestionsCubit extends BaseCubit<QuestionsState> {
       {emit(QuestionsFailure('يرجى تسجيل الدخول أولاً')); return; }
 
       Map<String,dynamic> response = await Api().get(url: '$endPoint?quiz_id=$quizId',token: user.token);
-      print(response.toString());
       if (response['data'] is List) 
       {
         List<Question> questions = (response['data'] as List)

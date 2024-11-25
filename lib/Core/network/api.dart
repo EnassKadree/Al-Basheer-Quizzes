@@ -98,6 +98,7 @@ class Api
     if (token != null) {
       headers.addAll(
         {
+          'Accept': 'application/json',
           'Authorization': 'Bearer $token',
         });
     }

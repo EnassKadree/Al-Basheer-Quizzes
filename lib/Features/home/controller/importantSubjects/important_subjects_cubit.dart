@@ -36,7 +36,6 @@ class ImportantSubjectsCubit extends BaseCubit<ImportantSubjectsState>
     }
     catch(e)
     {
-      print(e.toString());
       emit(ImportantSubjectsFailure(e.toString().substring(10)));
     }
   }

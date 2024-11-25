@@ -35,7 +35,6 @@ class UnitsCubit extends BaseCubit<UnitsState> {
     }
     catch(e)
     {
-      print(e.toString());
       emit(UnitsFailure(e.toString().substring(10)));
     }
   }

@@ -124,4 +124,11 @@ abstract class StylesConsts
     fontFamily: 'Cairo',
     fontSize: 32
   );
+  
+  static const  TextStyle stopWatchText= TextStyle
+  (
+    color: AppColors.greyColor,
+    fontFamily: 'Cairo',
+    fontSize: 16
+  );
 }

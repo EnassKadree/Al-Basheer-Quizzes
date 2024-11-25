@@ -1,86 +1,109 @@
+import 'dart:async';
+
 import 'package:albasheer/Features/app/model/choice.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../Core/base/base_cubit.dart';
 import '../../../app/model/questions.dart';
+import '../add_quiz/add_quiz_cubit.dart';
 
 part 'quiz_state.dart';
 
-
 class QuizCubit extends BaseCubit<QuizState> {
   final int quizId;
-  late final Stopwatch _stopwatch;
+  final Stopwatch _stopwatch = Stopwatch();
+  Timer? _timer;
+  
 
   QuizCubit({required this.quizId})
-      : super(QuizState(
-          currentQuestionIndex: 0,
-          totalQuestions: 0,
-          elapsedTime: Duration.zero,
-          mark: 0,
-          questions: [],
-        )) {
-    _stopwatch = Stopwatch();
-  }
+      : super(
+          QuizState(
+            currentQuestionIndex: 0,
+            totalQuestions: 0,
+            elapsedTime: Duration.zero,
+            mark: 0,
+            questions: [],
+          ),
+        );
 
-    void initializeQuestions(List<Question> questions) {
+  void initializeQuestions(List<Question> questions) {
     emit(state.copyWith(
       questions: questions,
       totalQuestions: questions.length,
+      currentQuestionIndex: 0,
+      mark: 0,
+      elapsedTime: Duration.zero,
     ));
+    _stopwatch.reset();
     _stopwatch.start();
+    _startTimer();
   }
 
-  void submitAnswer(bool isCorrect) {
+  void submitAnswer(bool isCorrect, BuildContext context) {
     if (isCorrect) {
       emit(state.copyWith(mark: state.mark + 1));
     }
-    nextQuestion();
+    nextQuestion(context, );
   }
 
-  void nextQuestion() {
-    if (state.currentQuestionIndex < state.questions.length - 1) {
+  void nextQuestion(BuildContext context) {
+    if (state.currentQuestionIndex < state.questions.length -1 ) {
       emit(state.copyWith(currentQuestionIndex: state.currentQuestionIndex + 1));
     } else {
-      _stopwatch.stop();
-      emit(state.copyWith(elapsedTime: _stopwatch.elapsed));
+      endQuiz(context);
     }
   }
 
   void selectChoice(Choice choice) {
-  emit(state.copyWith(selectedChoice: choice));
+    emit(state.copyWith(selectedChoice: choice));
   }
 
-  void submitSelectedChoice() {
-  if (state.selectedChoice != null) 
-  {
-    submitAnswer(state.selectedChoice!.isTrue!);
-    emit(state.copyWith(selectedChoice: null));
+  void submitSelectedChoice(BuildContext context) {
+    if (state.selectedChoice != null) {
+      submitAnswer(state.selectedChoice!.isTrue ?? false, context);
+      emit(state.copyWith(selectedChoice: null));
+    }
   }
-}
 
-  // Future<void> submitQuiz() async 
-  // {
-  //   final submissionData = {
-  //     "quiz_id": quizId,
-  //     "mark": state.mark,
-  //     "time_taken": state.elapsedTime.inSeconds,
-  //   };
+  void _startTimer() {
+    _timer?.cancel(); 
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      _updateElapsedTime();
+    });
+  }
 
-  //   emit(state.copyWith(isLoading: true, hasError: false));
-  //   try {
-  //     final url = Uri.parse('https://your-api-endpoint.com/submit-quiz');
-  //     final response = await http.post(
-  //       url,
-  //       headers: {"Content-Type": "application/json"},
-  //       body: jsonEncode(submissionData),
-  //     );
+  void _updateElapsedTime() {
+    emit(state.copyWith(elapsedTime: _stopwatch.elapsed));
+  }
 
-  //     if (response.statusCode == 200) {
-  //       emit(state.copyWith(isLoading: false));
-  //     } else {
-  //       emit(state.copyWith(isLoading: false, hasError: true));
-  //     }
-  //   } catch (e) {
-  //     emit(state.copyWith(isLoading: false, hasError: true));
-  //   }
-  // }
+  void endQuiz(BuildContext context) {
+    _stopwatch.stop();
+    _timer?.cancel();
+    emit(state.copyWith(elapsedTime: _stopwatch.elapsed));
+    
+    context.read<AddQuizCubit>().addQuiz(
+    mark: state.mark,
+    quizId: quizId,
+    time: state.elapsedTime.inSeconds
+  );
+  }
+
+  void resetQuiz() {
+    _stopwatch.stop();
+    _timer?.cancel();
+    emit(state.copyWith(
+      currentQuestionIndex: 0,
+      mark: 0,
+      elapsedTime: Duration.zero,
+    ));
+    _stopwatch.reset();
+  }
+
+  @override
+  Future<void> close() {
+    _stopwatch.stop();
+    _timer?.cancel();
+    return super.close();
+  }
 }

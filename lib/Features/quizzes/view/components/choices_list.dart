@@ -53,7 +53,6 @@ class ChoicesList extends StatelessWidget {
                 isSelected: quizState.selectedChoice?.content == choice.content,
               );
             }),
-            Text(quizState.elapsedTime.toString())
           ],
         ).staggerListVertical(1)
       ],
