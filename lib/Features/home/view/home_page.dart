@@ -31,9 +31,9 @@ class HomePage extends StatelessWidget {
                 children: 
                 [
                   6.spaceH,
-                  const Text('المواد الهامة', style: StylesConsts.midTitleText,).mainPadding.staggerListVertical(3),
+                  const Text('المواد', style: StylesConsts.midTitleText,).mainPadding.staggerListVertical(3),
                   6.spaceH,
-                  const ImportantSubjects(),
+                  const AllSubjects(),
                   8.spaceH,
                   const Text('الاختبارات الأخيرة', style: StylesConsts.midTitleText).mainPadding.staggerListVertical(4),
                   8.spaceH,

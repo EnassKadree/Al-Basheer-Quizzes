@@ -100,7 +100,7 @@ class CustomStepperScreen extends StatelessWidget {
                                 duration: const Duration(milliseconds: 500),
                                 height: 4.0,
                                 alignment: Alignment.centerLeft,
-                                width: size * (state.index + 1),
+                                width: size * (state.index),
                                 decoration: BoxDecoration
                                 (
                                   color: Theme.of(context).colorScheme.primary,

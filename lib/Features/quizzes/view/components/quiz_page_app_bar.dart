@@ -54,7 +54,7 @@ class QuizPageAppBar extends StatelessWidget implements PreferredSizeWidget {
                 if (state.totalQuestions == 0) {
                   size = 0;
                 } else {
-                  size = (state.currentQuestionIndex + 1) / state.totalQuestions;
+                  size = (state.currentQuestionIndex) / state.totalQuestions;
                 }
                 return AnimatedContainer
                 (

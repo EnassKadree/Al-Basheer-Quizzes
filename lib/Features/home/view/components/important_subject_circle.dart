@@ -7,8 +7,8 @@ import '../../../../Core/constants/styles_constants.dart';
 import '../../../../Core/functions/functions.dart';
 import '../../../app/model/subject.dart';
 
-class ImportantSubjectCircle extends StatelessWidget {
-  const ImportantSubjectCircle({
+class SubjectCircle extends StatelessWidget {
+  const SubjectCircle({
     super.key,
     required this.subject,
   });

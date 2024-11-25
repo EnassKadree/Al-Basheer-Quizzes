@@ -2,9 +2,7 @@ import 'package:albasheer/Core/Extensions/context_extension.dart';
 import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Core/constants/app_assets.dart';
-import 'package:albasheer/Core/constants/app_colors.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
-import 'package:albasheer/Core/functions/functions.dart';
 import 'package:flutter/material.dart';
 
 import 'custom_image_with_border.dart';
@@ -19,7 +17,7 @@ class StartExamContainer extends StatelessWidget
   {
     return Container
     (
-      padding: const EdgeInsets.only(top: 64, bottom: 32),
+      padding: EdgeInsets.only(top: MediaQuery.of(context).size.height/8, bottom: 32),
       margin: const EdgeInsets.symmetric(horizontal: 20),
       alignment: Alignment.center,
       child: Column
@@ -73,24 +71,27 @@ class StartExamContainer extends StatelessWidget
               const CustomImageWithBorder(image: AppAssets.subject4).staggerListVertical(6)
             ],
           ),
-          20.spaceH,
-          TextButton
-          (
-            style: ElevatedButton.styleFrom
-            (
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              elevation: 0,
-              backgroundColor: AppColors.lightYellowColor.withOpacity(.2),
-              foregroundColor: AppColors.lightYellowColor,
-            ),
-            onPressed: ()
-            {
-              Functions().showChooseQuizDialog(context: context);
-            }, 
-            child: const Text('ابدأ اختباراً جديداً')
-          ).staggerListVertical(3)
+          40.spaceH,
         ],
       ),
     );
   }
 }
+
+
+// DELETED BUTTON
+  // TextButton
+  // (
+  //   style: ElevatedButton.styleFrom
+  //   (
+  //     padding: const EdgeInsets.symmetric(horizontal: 32),
+  //     elevation: 0,
+  //     backgroundColor: AppColors.lightYellowColor.withOpacity(.2),
+  //     foregroundColor: AppColors.lightYellowColor,
+  //   ),
+  //   onPressed: ()
+  //   {
+  //     Functions().showChooseQuizDialog(context: context);
+  //   }, 
+  //   child: const Text('ابدأ اختباراً جديداً')
+  // ).staggerListVertical(3)
