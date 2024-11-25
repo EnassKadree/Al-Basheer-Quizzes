@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:albasheer/Features/app/model/questions.dart';
 import 'package:meta/meta.dart';
 
@@ -33,9 +35,16 @@ class QuestionsCubit extends BaseCubit<QuestionsState> {
         emit(QuestionsSuccess(questions));
       }
     }
-    catch(e)
+    on SocketException catch (e) 
+    {
+      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+        emit(QuestionsFailure('لا يوجد اتصال بالإنترنت'));
+      } else {
+        emit(QuestionsFailure('خطأ في الاتصال بالشبكة'));
+      }
+    } catch(e)
     {
       emit(QuestionsFailure(e.toString().substring(10)));
-    }
+    } 
   }
 }

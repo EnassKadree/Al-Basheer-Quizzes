@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:albasheer/Features/app/model/unit.dart';
 import 'package:meta/meta.dart';
 
@@ -33,7 +35,13 @@ class UnitsCubit extends BaseCubit<UnitsState> {
         emit(UnitsSuccess(units));
       }
     }
-    catch(e)
+    on SocketException catch (e) {
+    if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+      emit(UnitsFailure('لا يوجد اتصال بالإنترنت'));
+    } else {
+      emit(UnitsFailure('خطأ في الاتصال بالشبكة'));
+    }
+  } catch(e)
     {
       emit(UnitsFailure(e.toString().substring(10)));
     }

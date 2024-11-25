@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:meta/meta.dart';
 
 import '../../../../Core/base/base_cubit.dart';
@@ -33,9 +35,16 @@ class QuizzesCubit extends BaseCubit<QuizzesState> {
         emit(QuizzesSuccess(quizzes));
       }
     }
-    catch(e)
+    on SocketException catch (e) 
     {
-      emit(QuizzesFailure(e.toString().substring(10)));
-    }
+      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+        emit(QuizzesFailure('لا يوجد اتصال بالإنترنت'));
+      } else {
+        emit(QuizzesFailure('خطأ في الاتصال بالشبكة'));
+      }
+    } catch(e)
+      {
+        emit(QuizzesFailure(e.toString().substring(10)));
+      }
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:albasheer/Features/app/model/subject.dart';
 import 'package:meta/meta.dart';
 
@@ -34,9 +36,16 @@ class ImportantSubjectsCubit extends BaseCubit<ImportantSubjectsState>
         emit(ImportantSubjectsSuccess(subjects));
       }
     }
-    catch(e)
+    on SocketException catch (e) 
     {
-      emit(ImportantSubjectsFailure(e.toString().substring(10)));
-    }
+      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+        emit(ImportantSubjectsFailure('لا يوجد اتصال بالإنترنت'));
+      } else {
+        emit(ImportantSubjectsFailure('خطأ في الاتصال بالشبكة'));
+      }
+    } catch(e)
+      {
+        emit(ImportantSubjectsFailure(e.toString().substring(10)));
+      }
   }
 }

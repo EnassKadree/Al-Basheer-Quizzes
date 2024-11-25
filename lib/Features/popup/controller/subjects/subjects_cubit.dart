@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:meta/meta.dart';
 
 import '../../../../Core/base/base_cubit.dart';
@@ -33,9 +35,16 @@ class SubjectsCubit extends BaseCubit<SubjectsState> {
         emit(SubjectsSuccess(subjects));
       }
     }
-    catch(e)
+    on SocketException catch (e) 
     {
-      emit(SubjectsFailure(e.toString().substring(10)));
-    }
+      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+        emit(SubjectsFailure('لا يوجد اتصال بالإنترنت'));
+      } else {
+        emit(SubjectsFailure('خطأ في الاتصال بالشبكة'));
+      }
+    } catch(e)
+      {
+        emit(SubjectsFailure(e.toString().substring(10)));
+      } 
   }
 }

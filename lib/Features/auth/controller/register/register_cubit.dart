@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../../../Core/base/base_cubit.dart';
@@ -38,9 +40,16 @@ class RegisterCubit extends BaseCubit<RegisterState>
       Map<String,dynamic> response = await Api().postWithoutTokenWithBody(url: endPoint, body: body);
 
       emit(RegisterSuccess(response));
-    } catch (e) 
+    } on SocketException catch (e) 
     {
-      emit(RegisterFailure(e.toString().substring(10)));
-    }
+      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+        emit(RegisterFailure('لا يوجد اتصال بالإنترنت'));
+      } else {
+        emit(RegisterFailure('خطأ في الاتصال بالشبكة'));
+      }
+    } catch (e) 
+      {
+        emit(RegisterFailure(e.toString().substring(10)));
+      }
   }
 }

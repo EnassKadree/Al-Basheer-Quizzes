@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 
@@ -34,9 +36,16 @@ class AddQuizCubit extends Cubit<AddQuizState>
       Map<String,dynamic> response = await Api().post(url: '$endPoint?quiz_id=$quizId',token: user.token, body: body);
       emit(AddQuizSuccess(response));
     }
-    catch(e)
+    on SocketException catch (e) 
     {
-      emit(AddQuizFailure(e.toString().substring(10)));
-    }
+      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+        emit(AddQuizFailure('لا يوجد اتصال بالإنترنت'));
+      } else {
+        emit(AddQuizFailure('خطأ في الاتصال بالشبكة'));
+      }
+    } catch(e)
+      {
+        emit(AddQuizFailure(e.toString().substring(10)));
+      }
   }
 }

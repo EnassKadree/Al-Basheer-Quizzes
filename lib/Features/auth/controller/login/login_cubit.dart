@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:albasheer/Features/app/data%20source/user_data_source.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
@@ -36,9 +38,16 @@ class LoginCubit extends BaseCubit<LoginState> {
       User user = User.fromJson(response['data']);
       UserDataSource().saveUser(user);
       emit(LoginSuccess(user));
-    } catch (e) 
+    } on SocketException catch (e) 
     {
-      emit(LoginFailure(e.toString().substring(10)));
-    }
+      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+        emit(LoginFailure('لا يوجد اتصال بالإنترنت'));
+      } else {
+        emit(LoginFailure('خطأ في الاتصال بالشبكة'));
+      }
+    } catch (e) 
+      {
+        emit(LoginFailure(e.toString().substring(10)));
+      }
   }
 }

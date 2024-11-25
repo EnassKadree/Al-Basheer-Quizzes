@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:albasheer/Core/network/end_point.dart';
 import 'package:meta/meta.dart';
 
@@ -27,9 +29,16 @@ class ClassesCubit extends BaseCubit<ClassesState>
         emit(ClassesSuccess(classes));
       }
     }
-    catch(e)
+    on SocketException catch (e) 
     {
-      emit(ClassesFailure(e.toString().substring(10)));
-    }
+      if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+        emit(ClassesFailure('لا يوجد اتصال بالإنترنت'));
+      } else {
+        emit(ClassesFailure('خطأ في الاتصال بالشبكة'));
+      }
+    } catch(e)
+      {
+        emit(ClassesFailure(e.toString().substring(10)));
+      }
   }
 }

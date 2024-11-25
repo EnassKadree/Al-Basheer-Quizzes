@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:albasheer/Features/app/model/last_quiz.dart';
 import 'package:meta/meta.dart';
 
@@ -32,9 +34,16 @@ class LastQuizzesCubit extends BaseCubit<LastQuizzesState> {
         emit(LastQuizzesSuccess(lastQuizzes));
       }
     }
-    catch(e)
+    on SocketException catch (e) 
     {
-      emit(LastQuizzesFailure(e.toString().substring(10)));
+    if (e.osError != null && e.osError!.message.contains('Failed host lookup')) {
+      emit(LastQuizzesFailure('لا يوجد اتصال بالإنترنت'));
+    } else {
+      emit(LastQuizzesFailure('خطأ في الاتصال بالشبكة'));
     }
+    } catch(e)
+      {
+        emit(LastQuizzesFailure(e.toString().substring(10)));
+      }
   }
 }
