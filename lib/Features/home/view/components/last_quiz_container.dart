@@ -1,7 +1,9 @@
+import 'package:albasheer/Core/Extensions/context_extension.dart';
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Core/components/quiz_order_circle.dart';
 import 'package:albasheer/Core/constants/shadows_constatns.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
+import 'package:albasheer/Features/quizzes/view/quiz_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/model/last_quiz.dart';
@@ -27,7 +29,7 @@ class LastQuizContainer extends StatelessWidget {
       (
         onTap: ()
         {
-          
+          context.push(QuizScreenWrapper(quizId: quiz.id!));
         },
         leading: QuizOrderCircle(number: quiz.order.toString()),
         title: Text
