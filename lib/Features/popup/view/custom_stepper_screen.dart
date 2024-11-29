@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../Core/constants/styles_constants.dart';
+import '../controller/chooseQuiz/choose_quiz_cubit.dart';
 import '../controller/popup/pop_up_stepper_cubit.dart';
 import '../controller/popup/pop_up_stepper_state.dart';
 
@@ -32,6 +33,7 @@ class CustomStepperScreen extends StatelessWidget {
   {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(create: (context) => ChooseQuizCubit(),),
         BlocProvider(create: (context) => PopUpStepperCubit()),
         BlocProvider(create: (context) => SubjectsCubit()..getSubjects()),
         BlocProvider(create: (context) => UnitsCubit()),
