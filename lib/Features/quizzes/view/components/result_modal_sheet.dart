@@ -14,11 +14,13 @@ class ResultModalSheet extends StatelessWidget {
   const ResultModalSheet({
     super.key,
     required this.cubit,
-    required this.status,
+    required this.status, 
+    required this.correctAnswer,
   });
 
   final QuizCubit cubit;
   final bool status;
+  final String correctAnswer;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +32,7 @@ class ResultModalSheet extends StatelessWidget {
     IconData icon = status ? Iconsax.tick_circle : Iconsax.info_circle;
     TextStyle titleStyle =
         status ? StylesConsts.trueResultTitle : StylesConsts.falseResultTitle;
+
     return PopScope(
       canPop: false,
       child: Padding(
@@ -47,7 +50,21 @@ class ResultModalSheet extends StatelessWidget {
             ),
             16.spaceH,
             Text(content, style: StylesConsts.listTileTitle),
-            16.spaceH,
+            status ? 0.spaceH : 
+            Column
+            (
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: 
+              [
+                8.spaceH,
+                const Text('الإجابة الصحيحة هي:  ', style: StylesConsts.listTileTitle, softWrap: true,),
+                Align
+                (
+                  alignment: Alignment.centerLeft,
+                  child: Text(correctAnswer, style: StylesConsts.midTitleText, softWrap: true, maxLines: 5,)),
+              ],
+            ),
+            16.spaceH, 
             BlocBuilder<AddQuizCubit, AddQuizState>(
               builder: (context, state) {
                 return CustomButton(

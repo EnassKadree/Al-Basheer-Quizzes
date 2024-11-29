@@ -46,6 +46,7 @@ class ChoiceSubmitButton extends StatelessWidget {
                     (
                       cubit: cubit, 
                       status: quizState.selectedChoice!.isTrue!,
+                      correctAnswer: quizState.questions[quizState.currentQuestionIndex].correctAnswer ?? '',
                     );
                   });
               }

@@ -8,8 +8,9 @@ class Question {
   String? createdAt;
   String? updatedAt;
   List<Choice>? choices;
+  String? correctAnswer;
 
-  Question({this.id, this.content, this.quizId, this.deletedAt, this.createdAt, this.updatedAt, this.choices});
+  Question({this.id, this.content, this.quizId, this.deletedAt, this.createdAt, this.updatedAt, this.choices, this.correctAnswer});
 
   Question.fromJson(Map<String, dynamic> json) {
     if(json["id"] is int) {
@@ -28,6 +29,9 @@ class Question {
     if(json["updated_at"] is String) {
       updatedAt = json["updated_at"];
     }
+    if(json["correct_answer"] is String) {
+      correctAnswer = json["correct_answer"];
+    }
     if(json["choices"] is List) {
       choices = json["choices"] == null ? null : (json["choices"] as List).map((e) => Choice.fromJson(e)).toList();
     }
@@ -45,6 +49,7 @@ class Question {
     data["deleted_at"] = deletedAt;
     data["created_at"] = createdAt;
     data["updated_at"] = updatedAt;
+    data["correct_answer"] = correctAnswer;
     if(choices != null) {
       data["choices"] = choices?.map((e) => e.toJson()).toList();
     }
