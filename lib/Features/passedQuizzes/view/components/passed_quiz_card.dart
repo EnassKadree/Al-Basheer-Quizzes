@@ -1,4 +1,6 @@
 
+import 'package:albasheer/Core/Extensions/space_extension.dart';
+import 'package:albasheer/Core/functions/functions.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../Core/constants/app_colors.dart';
@@ -33,15 +35,25 @@ class PassedQuizCard extends StatelessWidget {
             style: StylesConsts.listTileTitle,
           ),
           subtitle: Text('الاختبار رقم ${quiz.quizOrder}', style: StylesConsts.listTileContent,),
-          trailing: Container
+          trailing: Column
           (
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            decoration: BoxDecoration
-            (
-              borderRadius: BorderRadius.circular(32),
-              color: getEvaluationColor(quiz).withOpacity(.3)
-            ),
-            child: Text('${quiz.mark}  / ${quiz.fullMark}')
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: 
+            [
+              Container
+              (
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                decoration: BoxDecoration
+                (
+                  borderRadius: BorderRadius.circular(32),
+                  color: getEvaluationColor(quiz).withOpacity(.3)
+                ),
+                child: Text('${quiz.mark}  / ${quiz.fullMark}')
+              ),
+              4.spaceH,
+              Text('الوقت: ${Functions().formatSeconds(quiz.time ?? 0)}', style: StylesConsts.listTileTrailing,)
+            ],
           ),
         ),
       ),
