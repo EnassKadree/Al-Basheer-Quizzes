@@ -42,7 +42,8 @@ class QuizButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: ListTile(
-          leading: const Icon(Iconsax.profile, color: AppColors.yellowColor,),
+          leading: quiz.status ?? false ? const Icon(Iconsax.tick_circle, color: Colors.green, size: 32,) :
+          const Icon(Iconsax.close_circle, color: AppColors.yellowColor, size: 32,),
           title: Row(
             children: 
             [

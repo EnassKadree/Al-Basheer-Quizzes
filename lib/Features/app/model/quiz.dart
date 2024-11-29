@@ -5,8 +5,9 @@ class Quiz {
   dynamic deletedAt;
   String? createdAt;
   String? updatedAt;
+  bool? status;
 
-  Quiz({this.id, this.order, this.unitId, this.deletedAt, this.createdAt, this.updatedAt});
+  Quiz({this.id, this.order, this.unitId, this.deletedAt, this.createdAt, this.updatedAt, this.status});
 
   Quiz.fromJson(Map<String, dynamic> json) {
     if(json["id"] is int) {
@@ -25,6 +26,9 @@ class Quiz {
     if(json["updated_at"] is String) {
       updatedAt = json["updated_at"];
     }
+    if(json["status"] is bool) {
+      status = json["status"];
+    }
   }
 
   static List<Quiz> fromList(List<Map<String, dynamic>> list) {
@@ -39,6 +43,7 @@ class Quiz {
     _data["deleted_at"] = deletedAt;
     _data["created_at"] = createdAt;
     _data["updated_at"] = updatedAt;
+    _data["status"] = status;
     return _data;
   }
 }
