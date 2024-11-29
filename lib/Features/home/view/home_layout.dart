@@ -1,11 +1,11 @@
 import 'package:albasheer/Features/passedQuizzes/view/passed_quizzes.dart';
-import 'package:albasheer/Features/home/controller/lastQuizzes/last_quizzes_cubit.dart';
 import 'package:albasheer/Features/home/view/home_page.dart';
 import 'package:albasheer/Features/popup/controller/subjects/subjects_cubit.dart';
 import 'package:albasheer/Features/profile/view/profile_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../passedQuizzes/controller/passedQuizzes/passed_quizzes_cubit.dart';
 import '../controller/navigationbar/bottom_nav_cubit.dart';
 import 'components/custom_bottom_navigation_bar.dart';
 
@@ -45,7 +45,7 @@ class HomeLayoutWrapper extends StatelessWidget
       [
         BlocProvider(create: (context) => BottomNavCubit()), 
         BlocProvider(create: (context) => SubjectsCubit()..getSubjects()), 
-        BlocProvider(create: (context) => LastQuizzesCubit()..getLastQuizzes()), 
+        BlocProvider(create: (context) => PassedQuizzesCubit()..getQuizzes()), 
       ], 
       child: const HomeLayout()
     );

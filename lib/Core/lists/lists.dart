@@ -1,5 +1,6 @@
 import 'package:albasheer/Features/app/model/choice.dart';
 import 'package:albasheer/Features/app/model/class.dart';
+import 'package:albasheer/Features/app/model/passed_quiz.dart';
 import 'package:albasheer/Features/app/model/unit.dart';
 
 import '../../Features/app/model/last_quiz.dart';
@@ -14,6 +15,7 @@ part 'dummy_units.dart';
 part 'dummy_quizzes.dart';
 part 'dummy_last_quizzes.dart';
 part 'dummy_questions.dart';
+part 'dummy_passed_quizzes.dart';
 
 class Lists {
 }
