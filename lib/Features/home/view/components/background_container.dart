@@ -13,24 +13,41 @@ class BackgroundContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipPath
+    return Stack
     (
-      clipper: CustomCurveClipper2(),
-      child: Container
-      (
-        padding: EdgeInsets.zero,
-        height: height ?? MediaQuery.of(context).size.height/2,
-        decoration: BoxDecoration
+      children: 
+      [
+        AnimatedContainer
         (
-          boxShadow: ShadowsConsts.sm,
-          gradient: const LinearGradient
+          duration: const Duration(milliseconds: 800),
+          curve: Curves.easeInOut,
+          height: height,
+          width: double.infinity, 
+          child: ClipPath
           (
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: AppColors.gradientColors
-          )
+            clipper: CustomCurveClipper2(),
+            child: Container
+            (
+              constraints: BoxConstraints
+              (
+                maxHeight: MediaQuery.of(context).size.height/2
+              ),
+              height: height,
+              padding: EdgeInsets.zero,
+              decoration: BoxDecoration
+              (
+                boxShadow: ShadowsConsts.sm,
+                gradient: const LinearGradient
+                (
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: AppColors.gradientColors
+                )
+              ),
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 }

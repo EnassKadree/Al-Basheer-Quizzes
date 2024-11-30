@@ -1,4 +1,5 @@
 import 'package:albasheer/Features/home/controller/quotes/quotes_cubit.dart';
+import 'package:albasheer/Features/home/view/components/background_container.dart';
 import 'package:albasheer/Features/passedQuizzes/view/passed_quizzes.dart';
 import 'package:albasheer/Features/home/view/home_page.dart';
 import 'package:albasheer/Features/popup/controller/subjects/subjects_cubit.dart';
@@ -13,20 +14,35 @@ import 'components/custom_bottom_navigation_bar.dart';
 class HomeLayout extends StatelessWidget {
   const HomeLayout({super.key});
   static const _pages = [HomePage(), PassedQuizzesPage(), ProfilePage()];
-
   @override
   Widget build(BuildContext context) 
   {
+    List<double> backgroundHeights = 
+    [
+      MediaQuery.of(context).size.height/2,
+      MediaQuery.of(context).size.height / 5,
+      MediaQuery.of(context).size.height/3.5
+    ];
+
     return Scaffold
     (
       extendBodyBehindAppBar: true,
-      //appBar: const CustomHomeAppBar(),
       bottomNavigationBar: const CustomBottomNavigationBar(),
       body: BlocBuilder<BottomNavCubit, int>
       (
         builder: (context, state) 
         {
-          return _pages[state];
+          return Stack
+          (
+            children: 
+            [
+              Positioned.fill
+              (
+                child: BackgroundContainer(height: backgroundHeights[state]),
+              ),
+              _pages[state],
+            ],
+          );
         },
       ),
     );

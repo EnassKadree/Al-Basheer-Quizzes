@@ -7,7 +7,6 @@ import 'package:albasheer/Features/home/view/components/quotes_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'components/background_container.dart';
 import 'components/important_subjects.dart';
 import 'components/start_exam_container.dart';
 
@@ -16,45 +15,40 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
+    return Column(
       children: [
-        const BackgroundContainer(),
-        Column(
-          children: [
-            const StartExamContainer(),
-            Expanded(
-              child: ListView(
-                shrinkWrap: true,
-                padding: EdgeInsets.zero,
-                children: [
-                  6.spaceH,
-                  const Text(
-                    'المواد',
-                    style: StylesConsts.midTitleText,
-                  ).mainPadding.staggerListVertical(3),
-                  6.spaceH,
-                  const AllSubjects(),
-                  Divider(
-                    height: 42,
-                    thickness: 0.5,
-                    color: context.colorScheme.secondary.withOpacity(0.6),
-                  ).mainPadding,
-                  8.spaceH,
-                  BlocBuilder<QuotesCubit, QuotesState>(
-                    builder: (context, state) 
-                    {
-                      if(state is QuotesSuccess)
-                      {
-                        return QuotesSlider(quotes: state.quotes);
-                      }
-                      return 0.spaceH;
-                    },
-                  )
-                ],
-              ),
-            )
-          ],
-        ),
+        const StartExamContainer(),
+        Expanded(
+          child: ListView(
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            children: [
+              6.spaceH,
+              const Text(
+                'المواد',
+                style: StylesConsts.midTitleText,
+              ).mainPadding.staggerListVertical(3),
+              6.spaceH,
+              const AllSubjects(),
+              Divider(
+                height: 42,
+                thickness: 0.5,
+                color: context.colorScheme.secondary.withOpacity(0.6),
+              ).mainPadding,
+              8.spaceH,
+              BlocBuilder<QuotesCubit, QuotesState>(
+                builder: (context, state) 
+                {
+                  if(state is QuotesSuccess)
+                  {
+                    return QuotesSlider(quotes: state.quotes);
+                  }
+                  return 0.spaceH;
+                },
+              )
+            ],
+          ),
+        )
       ],
     );
   }
