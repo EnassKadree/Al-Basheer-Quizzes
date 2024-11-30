@@ -1,8 +1,8 @@
 
 import 'package:albasheer/Core/constants/app_assets.dart';
-import 'package:albasheer/Core/constants/shadows_constatns.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../Core/constants/app_colors.dart';
 import '../../../app/model/student.dart';
 
 class ProfileImage extends StatelessWidget {
@@ -25,9 +25,9 @@ class ProfileImage extends StatelessWidget {
           clipBehavior: Clip.hardEdge,
           decoration: BoxDecoration
           (
-            color: const Color.fromARGB(255, 255, 254, 245),
+            border: Border.all(width: 1, color: AppColors.greyColor.withOpacity(.3)),
+            color: Colors.white,
             shape: BoxShape.circle,
-            boxShadow: ShadowsConsts.sm,
           ),
           child: Image.asset(AppAssets.profile)),
       ),
