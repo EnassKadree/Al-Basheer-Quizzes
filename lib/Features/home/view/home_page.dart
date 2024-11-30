@@ -3,7 +3,7 @@ import 'package:albasheer/Core/Extensions/space_extension.dart';
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:albasheer/Core/constants/styles_constants.dart';
 import 'package:albasheer/Features/home/controller/quotes/quotes_cubit.dart';
-import 'package:albasheer/Features/home/view/components/animated_slider.dart';
+import 'package:albasheer/Features/home/view/components/quotes_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -40,12 +40,7 @@ class HomePage extends StatelessWidget {
                     color: context.colorScheme.secondary.withOpacity(0.6),
                   ).mainPadding,
                   8.spaceH,
-                  BlocConsumer<QuotesCubit, QuotesState>(
-                    listener: (context, state)
-                    {
-                      print('--------------------------------------------------');
-                      print(state.toString());
-                    },
+                  BlocBuilder<QuotesCubit, QuotesState>(
                     builder: (context, state) 
                     {
                       if(state is QuotesSuccess)
