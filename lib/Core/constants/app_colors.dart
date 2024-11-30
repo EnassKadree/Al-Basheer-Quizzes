@@ -21,13 +21,7 @@ class AppColors
     Color(0xFF00285c),  //2
     Color(0xFF003b76),  // PART
     Color(0xFF004e92),  //3
-    // Color.fromARGB(255, 60, 112, 135), 
-    // Color(0XFF2c5263), 
-    // Color(0XFF0f2027), 
-    // Color(0XFF0f2027), 
-    // Color(0XFF0f2027), 
   ];
-  
 }
 
 // OLD COLOR PALETTE

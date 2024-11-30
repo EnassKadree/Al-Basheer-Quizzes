@@ -49,12 +49,7 @@ class AppTheme {
         //   fontFamily: "Cairo",
         // ),
       ),
-      // textTheme
-      // textTheme: const TextTheme(
-      //   bodyLarge: TextStyle(color: Colors.black),
-      //   bodyMedium: TextStyle(color: Colors.black87),
-      //   titleLarge: TextStyle(color: Colors.black, fontSize: 20),
-      // ),
+
 
       //input decoration
       inputDecorationTheme: InputDecorationTheme(

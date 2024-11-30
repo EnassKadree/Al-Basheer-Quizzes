@@ -28,6 +28,9 @@ abstract class EndPoint
   // STUDENT
   static const String updateProfile = 'students/update-profile';
   static const String getProfile = 'students/get-profile';
+  
+  // QUOTES
+  static const String quotes = 'quotes/get-random';
 
   // OTHER
   static const String domainName = 'al-basheer-quizzes.mouhannadabdalrhem.online';

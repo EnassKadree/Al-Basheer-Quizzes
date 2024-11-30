@@ -1,3 +1,4 @@
+import 'package:albasheer/Features/home/controller/quotes/quotes_cubit.dart';
 import 'package:albasheer/Features/passedQuizzes/view/passed_quizzes.dart';
 import 'package:albasheer/Features/home/view/home_page.dart';
 import 'package:albasheer/Features/popup/controller/subjects/subjects_cubit.dart';
@@ -46,6 +47,7 @@ class HomeLayoutWrapper extends StatelessWidget
         BlocProvider(create: (context) => BottomNavCubit()), 
         BlocProvider(create: (context) => SubjectsCubit()..getSubjects()), 
         BlocProvider(create: (context) => PassedQuizzesCubit()..getQuizzes()), 
+        BlocProvider(create: (context) => QuotesCubit()..getQuotes()), 
       ], 
       child: const HomeLayout()
     );
