@@ -12,9 +12,9 @@ class ShadowsConsts {
   ];
   static List<BoxShadow>? sm = [
     BoxShadow(
-      color: customColor.withOpacity(0.06),
+      color: customColor.withOpacity(0.08),
       spreadRadius: 0,
-      blurRadius: 2,
+      blurRadius: 3,
       offset: const Offset(0, 1),
     ),
     BoxShadow(

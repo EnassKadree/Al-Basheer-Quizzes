@@ -1,8 +1,8 @@
 
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
 
 import '../../../../Core/constants/app_colors.dart';
-import '../../../../Core/constants/shadows_constatns.dart';
 import '../../../app/model/quote.dart';
 
 class QuoteContainer extends StatelessWidget {
@@ -19,27 +19,45 @@ class QuoteContainer extends StatelessWidget {
     (
       decoration: BoxDecoration
       (
-        gradient: const LinearGradient
+        gradient: LinearGradient
         (
-          colors: AppColors.gradientColors,
+          colors: AppColors.quotesColors,
           begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          end: Alignment.bottomRight
         ),
-        boxShadow: ShadowsConsts.sm,
-        borderRadius: BorderRadius.circular(10),
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        border: Border.all(color: AppColors.beige)
+        //boxShadow: ShadowsConsts.sm,
       ),
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.symmetric(vertical: 10),
-      child: Center(
-        child: Text(
-          quote.content ?? '',
-          style: const TextStyle(
-            color: AppColors.lightYellowColor,
-            fontSize: 18,
+      child: Stack
+      (
+        children: 
+        [
+          const Align
+          (
+            alignment: Alignment.topRight,
+            child: Icon(Iconsax.quote_down, color: AppColors.yellowColor, size: 24,)
           ),
-          textAlign: TextAlign.center,
-          softWrap: true,
-        ),
+          Center(
+            child: Text(
+              quote.content ?? '',
+              style: const TextStyle(
+                color: AppColors.midNavyColor,
+                fontSize: 18,
+              ),
+              textAlign: TextAlign.center,
+              softWrap: true,
+            ),
+          ),
+          const Align
+          (
+            alignment: Alignment.bottomLeft,
+            child: Icon(Iconsax.quote_up, color: AppColors.yellowColor, size: 24,)
+          ),
+        ],
       ),
     );
   }
