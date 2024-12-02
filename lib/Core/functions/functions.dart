@@ -19,7 +19,6 @@ import '../../Features/popup/view/components/popup stepper/third_step_pop_up.dar
 import '../../Features/popup/view/custom_stepper_screen.dart';
 import '../constants/app_colors.dart';
 import '../constants/styles_constants.dart';
-import '../di/di.dart';
 
 
 part 'formatter.dart';

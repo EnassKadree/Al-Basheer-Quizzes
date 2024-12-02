@@ -1,5 +1,6 @@
 
 import 'package:albasheer/Core/Extensions/space_extension.dart';
+import 'package:albasheer/Core/Extensions/string_extensions.dart';
 import 'package:albasheer/Core/Extensions/widget.extenstion.dart';
 import 'package:flutter/material.dart';
 
@@ -31,14 +32,9 @@ class ChoicesList extends StatelessWidget {
           children: [
             const Text('السؤال:',
                 style: StylesConsts.midTitleText),
-            Text(
-              question.content ?? '',
-              style: StylesConsts.dialogTitle,
-              softWrap: true,
-            ),
-            16.spaceH,
-            const Text('الاختيارات:',
-                style: StylesConsts.midTitleText),
+          question.content.toLatex,
+          16.spaceH,
+          const Text('الاختيارات:', style: StylesConsts.midTitleText),
             8.spaceH
           ]
         ).mainPadding.staggerListVertical(0),

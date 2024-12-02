@@ -14,4 +14,22 @@ extension Formatter on  Functions
 
     return formattedTime;
   }
+
+  String formatLatex(String content) 
+  {
+    Map<String, String> replacements = {
+      r'\!': '', 
+      r'\exponentialE': 'e', 
+      r'\left': '',
+      r'\right': '', 
+      r'\left\vert': '|', 
+      r'\right\vert': '|',
+    };
+
+    replacements.forEach((key, value) {
+      content = content.replaceAll(key, value);
+    });
+
+    return content;
+  }
 }

@@ -6,7 +6,6 @@ extension BuildHomeScreen on Functions
     {
     return Builder(builder: (context) 
     {
-      setupLocator(context);
       final user = context.read<UserCubit>().state;
       if (user != null) {
         return const HomeLayoutWrapper();
