@@ -1,4 +1,5 @@
 
+import 'package:albasheer/Core/functions/functions.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -20,6 +21,10 @@ class QuizScreenBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<QuestionsCubit, QuestionsState>(
       listener: (context, questionsState) {
+        if(questionsState is QuestionsFailure)
+        {
+          Functions().showAlertDialog(context, false, questionsState.message);
+        }
         if (questionsState is QuestionsSuccess) 
         {
           context.read<QuizCubit>().initializeQuestions(questionsState.questions);

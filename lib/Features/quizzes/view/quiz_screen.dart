@@ -32,7 +32,10 @@ class QuizScreen extends StatelessWidget {
           if(state is AddQuizSuccess)
           {
             context.pushAndRemoveAll(const HomeLayoutWrapper());
-            Functions().showAlertDialog(context, true, state.response['message']);
+            final cubit = context.read<QuizCubit>();
+            int mark = cubit.state.mark;
+            int fullMark = cubit.state.totalQuestions;
+            Functions().showAlertDialog(context, true, 'لقد حصلت على $mark من $fullMark علامات');
           }
         },
         builder: (context, state) 
