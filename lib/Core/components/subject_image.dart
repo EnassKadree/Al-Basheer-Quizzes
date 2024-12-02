@@ -34,7 +34,7 @@ class SubjectImage extends StatelessWidget {
       child: CircleAvatar
       (
         radius: size * .86,
-        backgroundColor: const Color(0xFFdec9a0),
+        backgroundColor: AppColors.beige,
         child: subject.image != null ?
               Functions().loadImage('${EndPoint.storageUrl}${subject.image}') : 
               const Icon(Iconsax.book_1, color: Colors.white,),

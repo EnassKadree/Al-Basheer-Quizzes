@@ -35,7 +35,7 @@ class HomePage extends StatelessWidget {
                 thickness: 0.5,
                 color: context.colorScheme.secondary.withOpacity(0.6),
               ).mainPadding,
-              8.spaceH,
+              16.spaceH,
               BlocBuilder<QuotesCubit, QuotesState>(
                 builder: (context, state) 
                 {

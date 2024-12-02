@@ -14,7 +14,7 @@ class CustomImageWithBorder extends StatelessWidget {
       width: 48,
       clipBehavior: Clip.hardEdge,
       decoration: BoxDecoration(
-        color: const Color(0xFFdec9a0),
+        color: AppColors.beige,
         shape: BoxShape.circle,
         border: Border.all(
           color: AppColors.midNavyColor.withOpacity(.8),

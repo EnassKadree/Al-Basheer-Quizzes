@@ -27,7 +27,7 @@ class QuotesSlider extends StatelessWidget
       child: BlocBuilder<QuotesSliderCubit, int>(
         builder: (context, currentPage) {
           return SizedBox(
-            height: MediaQuery.of(context).size.height / 4,
+            height: MediaQuery.of(context).size.height / 4.5,
             child: PageView.builder(
               controller: controller,
               itemCount: quotes.length,

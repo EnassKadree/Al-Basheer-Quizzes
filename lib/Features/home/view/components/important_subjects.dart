@@ -9,7 +9,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../Core/functions/functions.dart';
 import '../../../../Core/lists/lists.dart';
-import 'important_subject_circle.dart';
+import 'subject_circle.dart';
 
 class AllSubjects extends StatelessWidget {
   const AllSubjects({

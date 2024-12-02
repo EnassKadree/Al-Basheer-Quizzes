@@ -10,6 +10,7 @@ class AppColors
 
   static const Color yellowColor = Color(0XFFbe9442);
   static const Color lightYellowColor =  Color.fromARGB(255, 224, 178, 86);
+  static const Color beige = Color(0xFFdec9a0);
 
   static Color errorColor =  Colors.red[800]!;
 
@@ -21,6 +22,14 @@ class AppColors
     Color(0xFF00285c),  //2
     Color(0xFF003b76),  // PART
     Color(0xFF004e92),  //3
+  ];
+
+  static List<Color> quotesColors =
+  [
+    AppColors.beige.withOpacity(0.3),
+    AppColors.beige.withOpacity(0.01),
+    AppColors.beige.withOpacity(0.05),
+    AppColors.beige.withOpacity(0.1),
   ];
 }
 
