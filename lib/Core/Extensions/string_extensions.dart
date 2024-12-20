@@ -12,7 +12,7 @@ extension StringExtension on String?
     wrapMode: LatexWrapMode.smart,
     color: AppColors.midNavyColor,
     fontSize: 22,
-    parsing: ParsingMode.minorErrorsAsRedPlaceholders,
+    parsing: ParsingMode.minorErrorsAsInvalidSyntax,
     locale: 'en',
     textAlign: MultiLineTextAlign.center,
   );
