@@ -11,9 +11,9 @@ extension StringExtension on String?
     Functions().formatLatex(this ?? ''), 
     wrapMode: LatexWrapMode.smart,
     color: AppColors.midNavyColor,
-    fontSize: 24,
+    fontSize: 22,
     parsing: ParsingMode.minorErrorsAsRedPlaceholders,
-    locale: 'ar',
+    locale: 'en',
     textAlign: MultiLineTextAlign.center,
   );
 }

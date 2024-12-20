@@ -24,7 +24,13 @@ extension Formatter on  Functions
       r'\right': '', 
       r'\left\vert': '|', 
       r'\right\vert': '|',
+      r'\imaginaryI': ' i'
     };
+
+    if (content.startsWith(r'\displaylines{') && content.endsWith('}')) 
+    {
+      content = content.substring(14, content.length - 1);
+    }
 
     replacements.forEach((key, value) {
       content = content.replaceAll(key, value);

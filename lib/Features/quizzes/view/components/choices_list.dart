@@ -32,7 +32,7 @@ class ChoicesList extends StatelessWidget {
           children: [
             const Text('السؤال:',
                 style: StylesConsts.midTitleText),
-          question.content.toLatex,
+          Center(child: question.content.toLatex),
           16.spaceH,
           const Text('الاختيارات:', style: StylesConsts.midTitleText),
             8.spaceH
